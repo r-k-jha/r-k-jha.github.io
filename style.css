@@ -228,7 +228,7 @@ body {
 
 .home-banner {
     position: relative;
-    margin-top: 35px;
+    margin-top: 5px;
     transform: translateY(-20px);
     width: 100%;
     max-width: 750px;
