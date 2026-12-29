@@ -1,2870 +1,578 @@
 /* =========================================================
-   RAVI KANT JHA — PERSONAL RESEARCH WEBSITE
-   Cinematic Cream / Scientific Editorial Design
+   style.css: one stylesheet for every screen size
+   Change colours and fonts here; they apply everywhere.
    ========================================================= */
-
 :root {
-    --cream: #d9f4f8;
-    --cream-light: #7df7eb;
-    --paper: #52595f;
-    --ink: #00000d;
-    --muted: #031f4a;
-    --extra: #0c8807;
-    --line: rgba(8, 227, 92, 0.16);
-    --blue: #244b63;
-    --copper: #9b6045;
-
-    --serif: "Playfair Display", Georgia, serif;
-    --sans: "DM Sans", Arial, sans-serif;
-
-    --max-width: 1240px;
+  --paper: #d9f4f8;
+  --paper-raised: rgba(250, 247, 240, .55);
+  --navy: #00000d;            /* headings, buttons */
+  --blue: #244b63;            /* links, accents */
+  --grey: #031f4a;            /* body text */
+  --rule: rgba(36, 75, 99, .22);
+  --nav: #a3d9f5;
+  --lede: #4d4b45;
+  --highlight: #032f70;
+  --place: #0c8807;
+  --tools: #c4160a;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, Arial, sans-serif;
+  --width: 1120px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --header: 72px;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--grey); font: 400 1rem/1.65 var(--sans); }
+main { flex: 1; outline: none; }
+img, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+ul { padding-left: 1.2em; }
+[hidden] { display: none !important; }
+h1, h2, h3 { color: var(--navy); font-family: var(--serif); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); letter-spacing: -0.02em; }
+h1:focus { outline: none; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; line-height: 1.25; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.wrap { width: 100%; max-width: calc(var(--width) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip-link { position: absolute; left: 12px; top: -80px; z-index: 30; background: var(--navy); color: var(--paper); padding: 10px 16px; }
+.skip-link:focus { top: 12px; }
+
+/* ---------- Header and navigation ---------- */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--nav); border-bottom: 1px solid var(--rule); }
+.header-inner { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font: 500 1.35rem/1 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav { display: flex; gap: clamp(14px, 1.8vw, 28px); }
+.site-nav a { font-size: 0.9rem; font-weight: 500; white-space: nowrap; color: var(--navy); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.site-nav a:hover { color: var(--blue); border-color: var(--rule); }
+.site-nav a[aria-current="page"] { color: var(--navy); border-color: var(--navy); }
+.menu-toggle { display: none; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: start; padding-block: clamp(40px, 7vw, 80px); }
+.identity { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; color: var(--grey); font-size: 0.95rem; line-height: 1.5; }
+.portrait { width: 96px; height: 96px; flex: none; object-fit: cover; border-radius: 50%; border: 1px solid var(--rule); }
+.lede { font: 400 clamp(1.4rem, 2.6vw, 1.85rem)/1.35 var(--serif); margin-top: 20px; max-width: 30ch; color: var(--lede); }
+.lede span { color: var(--highlight); }
+.place { color: var(--place); }
+.hero-interests { color: var(--grey); margin-top: 18px; max-width: 58ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.button { color: var(--navy); display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--navy); border-radius: 2px; font-weight: 500; font-size: 0.95rem; text-decoration: none; transition: background-color .2s, color .2s; }
+.button:hover { background: var(--navy); color: var(--paper); }
+.button-solid { background: var(--navy); color: var(--paper); }
+.button-solid:hover { color: #fff; }
+.button-solid:hover { background: var(--blue); border-color: var(--blue); }
+.text-link { color: var(--blue); text-underline-offset: 4px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+.text-link:hover { color: var(--navy); text-decoration-thickness: 2px; }
+
+/* ---------- Atom ---------- */
+.atom { margin-top: 60px; position: relative; justify-self: center; width: 100%; max-width: 420px; aspect-ratio: 1; }
+.atom-nucleus, .atom-orbit, .electron { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+.atom-nucleus { width: 34px; height: 34px; translate: -50% -50%; background: radial-gradient(circle at 35% 30%, #f82109 5%, #f0d403 25%, #f87103); animation: pulse 3s ease-in-out infinite; }
+.atom-orbit { width: 90%; height: 40%; border: 1px solid var(--blue); translate: -50% -50%; }
+.orbit-2 { rotate: 60deg; }
+.orbit-3 { rotate: -60deg; }
+.electron { width: 11px; height: 11px; background: #eb3427; transform: translate(-50%, -50%); }
+@keyframes pulse { 50% { scale: 1.08; } }
+
+/* ---------- Page layout: heading column + content column ---------- */
+.page-head { padding-block: clamp(48px, 7vw, 88px) 40px; }
+.page-head p { font: italic 400 1.3rem/1.5 var(--serif); color: var(--grey); margin-top: 14px; max-width: 52ch; }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(24px, 5vw, 64px); padding-block: 48px; border-top: 1px solid var(--rule); }
+.page:last-child, .page { padding-bottom: 32px; }
+.prose { max-width: 66ch; }
+.prose p + p, .prose p + h3, .prose ul { margin-top: 16px; }
+.prose h3 { margin-top: 32px; }
+.prose li + li { margin-top: 8px; }
+.large { font: 400 1.45rem/1.45 var(--serif); }
+
+.entries { display: grid; }
+.entries article { padding-block: 24px; border-bottom: 1px solid var(--rule); }
+.entries article:first-child { padding-top: 0; }
+.entries p { color: var(--grey); margin-top: 8px; max-width: 62ch; }
+.entries .meta, .meta { font-size: 0.875rem; color: var(--blue); margin-top: 8px; }
+.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.two-up article:nth-child(2) { padding-top: 0; }
+.two-up article:nth-last-child(-n+2) { border-bottom: 0; }
+
+.tools > div, .timeline > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.tools > div:first-child, .timeline > div:first-child { padding-top: 0; }
+.tools dt, .timeline dt { color: var(--grey); }
+
+.publication { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.publication p, .publication details { margin-top: 8px; }
+.publication summary { cursor: pointer; color: var(--blue); }
+.publication-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.empty-state { background: var(--paper-raised); border: 1px solid var(--rule); padding: 28px; max-width: 66ch; }
+
+.solo { grid-template-columns: minmax(0, 1fr); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#skills dd { color: var(--tools); }
+#scienceCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .6; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--grey); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 28px; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1040px) {
+  .menu-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--rule); border-radius: 2px; color: var(--navy); font: 500 0.95rem var(--sans); cursor: pointer; }
+  .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 1.5px; background: var(--navy); transition: transform .2s; }
+  .menu-icon { position: relative; }
+  .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+  .menu-icon::before { transform: translateY(-6px); }
+  .menu-icon::after { transform: translateY(6px); }
+  .menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+  .menu-toggle[aria-expanded="true"] .menu-icon::before { transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-icon::after { transform: rotate(-45deg); }
+
+  /* Without JavaScript the links simply wrap under the name */
+  .header-inner { height: auto; min-height: var(--header); flex-wrap: wrap; }
+  .site-nav { flex-wrap: wrap; width: 100%; padding-bottom: 12px; }
+  .js .site-nav { display: none; position: absolute; top: 100%; left: 0; flex-direction: column; gap: 0; max-height: calc(100vh - var(--header)); overflow-y: auto; padding: 8px var(--gutter) 16px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .js .site-nav.open { display: flex; }
+  .js .site-nav a { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .js .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  html:not(.js) .menu-toggle { display: none; }
+  html:not(.js) .site-header { position: static; }
 }
 
-html {
-    scroll-behavior: smooth;
+@media (max-width: 760px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); }
+  .atom { max-width: 320px; margin-top: 0; }
+  .split { padding-block: 36px; }
 }
 
-body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--sans);
-    overflow-x: hidden;
+@media (max-width: 560px) {
+  .two-up { grid-template-columns: minmax(0, 1fr); }
+  .two-up article:nth-child(2) { padding-top: 24px; }
+  .two-up article:nth-last-child(2) { border-bottom: 1px solid var(--rule); }
+  .tools > div, .timeline > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .actions .button { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 /* =========================================================
-   BACKGROUND CANVAS
+   One screen per page
+   Sizes follow the window height (vh) so that a page, with
+   its footer, fits without scrolling. If a window is too small
+   for that, it scrolls, so that nothing is ever cut off.
+   ========================================================= */
+:root { --header: clamp(48px, 8vh, 64px); }
+body { min-height: 100vh; min-height: 100dvh; line-height: 1.5; }
+main { display: flex; flex-direction: column; }
+.page, .page:last-child { flex: 1 0 auto; padding-bottom: clamp(8px, 2vh, 20px); }
+h1 { font-size: clamp(1.9rem, min(5vw, 7vh), 3.6rem); }
+h2 { font-size: clamp(1.15rem, 3vh, 1.5rem); }
+h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
+
+/* slim footer: one line */
+.site-footer { font-size: 0.72rem; line-height: 1.2; }
+.site-footer .wrap { padding-block: 5px; gap: 2px 16px; }
+
+/* Home: text and atom on top, cards and icons on one line below */
+#home:not([hidden]) { display: flex; }
+.hero { flex: 1; grid-template-areas: "text atom" "cards social"; align-content: center; align-items: center; gap: clamp(16px, 4vh, 40px) clamp(32px, 6vw, 80px); padding-block: clamp(10px, 3vh, 40px) 0; }
+.hero-text { grid-area: text; }
+.atom { grid-area: atom; margin: 0; justify-self: center; width: min(100%, 420px, calc(100vh - 230px)); max-width: none; }
+.actions { margin-top: 0; }
+.hero .actions { grid-area: cards; }
+.social { grid-area: social; display: flex; justify-content: center; gap: clamp(10px, 1.6vw, 20px); list-style: none; padding: 0; }
+.social a { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper-raised); color: var(--blue); transition: background-color .2s, color .2s; }
+.social a:hover { background: var(--navy); color: var(--paper); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.identity { margin-bottom: clamp(8px, 2.5vh, 24px); }
+.portrait { width: clamp(56px, 13vh, 96px); height: clamp(56px, 13vh, 96px); }
+.lede { font-size: clamp(1.1rem, min(2.4vw, 3.6vh), 1.75rem); margin-top: clamp(6px, 2vh, 18px); }
+.hero-interests { font-size: clamp(0.88rem, 2.2vh, 1rem); margin-top: clamp(6px, 1.8vh, 16px); }
+
+/* Inner pages */
+.page-head { padding-block: clamp(10px, 4vh, 44px) clamp(8px, 2.5vh, 24px); }
+.page-head p { font-size: clamp(0.95rem, 2.6vh, 1.2rem); margin-top: clamp(2px, 1vh, 10px); max-width: none; }
+.split { padding-block: clamp(10px, 3vh, 32px); }
+.entries article { padding-block: clamp(8px, 2vh, 20px); }
+.entries article:first-child, .two-up article:nth-child(2) { padding-top: 0; }
+.entries p { font-size: clamp(0.86rem, 2.2vh, 1rem); margin-top: 4px; }
+.entries .meta { font-size: 0.8rem; }
+.tools > div, .timeline > div { padding-block: clamp(6px, 1.6vh, 14px); }
+.empty-state { padding: clamp(12px, 3vh, 28px); }
+.columns { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; border-top: 1px solid var(--rule); }
+.columns .split { display: block; border-top: 0; }
+.columns .entries article:last-child { border-bottom: 0; }
+.columns h2:not(.sr-only) { margin-bottom: 8px; }
+.columns .tools { font-size: clamp(0.84rem, 2.1vh, 0.95rem); }
+.columns .tools > div { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px; }
+
+@media (max-width: 1040px) {
+  .header-inner { min-height: var(--header); }
+  .menu-toggle { min-height: 38px; }
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "atom" "cards" "social"; gap: clamp(8px, 1.8vh, 20px); }
+  .atom { width: min(70%, 300px, max(90px, calc(100vh - 600px))); }
+  .hero .actions { flex-wrap: nowrap; gap: 8px; }
+  .hero .actions .button { flex: 1 1 auto; padding: 0 8px; min-height: 42px; font-size: 0.88rem; }
+  .social a { width: 40px; height: 40px; }
+  .identity { font-size: 0.84rem; gap: 12px; }
+  .hero-interests { line-height: 1.4; font-size: 0.85rem; }
+  .identity { margin-bottom: 6px; }
+  .portrait { width: 56px; height: 56px; }
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .two-up article:nth-child(2) { padding-top: clamp(8px, 2vh, 20px); }
+  .site-footer .wrap { justify-content: center; }
+  .site-footer p:nth-child(2) { display: none; }
+}
+
+/* ---------- Requested layout changes ---------- */
+/* more room above and below each page headline */
+.page-head { padding-block: clamp(22px, 6.5vh, 64px) clamp(18px, 4.5vh, 44px); }
+@media (min-width: 761px) {
+  /* larger profile photo */
+  .portrait { width: clamp(112px, 23vh, 172px); height: clamp(112px, 23vh, 172px); }
+  .identity { gap: 22px; margin-bottom: clamp(6px, 1.8vh, 20px); }
+  .lede { max-width: 36ch; }
+  /* cards and logos sit just above the footer */
+  #home.page { padding-bottom: 0; }
+  .hero { grid-template-rows: 1fr auto; align-content: stretch; padding-bottom: 14px; }
+}
+@media (max-width: 760px) {
+  .portrait { width: 96px; height: 96px; }
+  .hero h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  .hero-interests { font-size: 0.82rem; }
+  .hero .actions { flex-wrap: wrap; }
+  .hero .actions .button { min-height: 40px; }
+  .hero .actions .button:last-child { flex-basis: 100%; }
+  #home.page { padding-bottom: 0; }
+  .hero { grid-template-rows: auto 1fr auto auto; align-content: stretch; padding-block: 12px 10px; }
+}
+
+@media (min-width: 761px) and (max-height: 620px) {
+  #projects .entries article { padding-block: 6px; }
+  #projects .entries article:first-child { padding-top: 0; }
+}
+
+/* =========================================================
+   ADJUST HERE: move and resize any element
+   translate: RIGHT DOWN;   negative numbers go left / up
+   scale: 1;                1.2 = 20% bigger, 0.8 = 20% smaller
+   Neither one pushes or resizes any other element.
+   (Moved or enlarged items can overlap their neighbours.)
    ========================================================= */
 
-#scienceCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.65;
-}
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 78px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 5vw;
-
-    z-index: 100;
-
-    background: rgba(163, 217, 245, 0.72);
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    border-bottom: 1px solid var(--line);
-}
-
-.logo {
-    text-decoration: none;
-    color: var(--ink);
-
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-}
-
-.logo span {
-    color: var(--copper);
-}
-
-.nav-links {
-    display: flex;
-    gap: 2.2rem;
-}
-
-.nav-links a,
-.nav-cv {
-    color: var(--ink);
-    text-decoration: none;
-
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-
-    position: relative;
-}
-
-.nav-links a::after {
-    content: "";
-
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-
-    width: 0;
-    height: 1px;
-
-    background: var(--copper);
-
-    transition: width 0.3s ease;
-}
-
-.nav-links a:hover::after {
-    width: 100%;
-}
-
-.nav-cv {
-    border: 1px solid var(--ink);
-    padding: 9px 15px;
-
-    transition:
-        background 0.3s ease,
-        color 0.3s ease;
-}
-
-.nav-cv:hover {
-    background: var(--ink);
-    color: var(--cream);
-}
-
-
-/* =========================================================
-   GENERAL SECTIONS
-   ========================================================= */
-
-.section {
-    max-width: var(--max-width);
-    margin: auto;
-
-    padding: 150px 5vw;
-}
-
-.section-label {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    font-size: 0.68rem;
-    font-weight: 600;
-
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-
-    color: var(--muted);
-
-    margin-bottom: 65px;
-}
-
-.section-label span {
-    color: var(--copper);
-}
-
-.section-heading h2 {
-    font-family: var(--serif);
-
-    font-size: clamp(2.5rem, 5vw, 5rem);
-
-    line-height: 1.05;
-    font-weight: 500;
-
-    letter-spacing: -0.04em;
-
-    margin-top: 18px;
-}
-
-.section-heading h2 em {
-    color: var(--blue);
-    font-style: normal;
-}
-
-.centered {
-    text-align: center;
-}
-
-
-/* =========================================================
-   HERO
-   ========================================================= */
-
-.hero {
-    min-height: 70vh;
-
-    max-width: var(--max-width);
-    margin: 10;
-
-    padding: 150px 5vw 80px;
-
-    display: flex;
-    align-items: center;
-
-    position: relative;
-}
-
-.hero-subtext {
-    position: relative;
-    left: 7px;
-    top: 70px;
-}
-
-.hero-actions {
-    position: relative;
-    bottom: 85px;
-}
-
-.home-banner {
-    position: relative;
-    margin-top: 5px;
-    transform: translateY(-20px);
-    width: 100%;
-    max-width: 2550px;
-    overflow: hidden;
-    border-radius: 8px;
-}
-
-.home-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-}
-.hero-content {
-    max-width: 2000px;
-    position: relative;
-    top: 70px;
-    animation: heroReveal 1.2s cubic-bezier(.2,.7,.2,1) both;
-}
-
-@keyframes heroReveal {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.eyebrow,
-.small-heading {
-    font-size: 0.85rem;
-    font-weight: 600;
-
-    letter-spacing: 0.18em;
-    text-transform: none;
-
-    color: var(--muted);
-}
-
-.hero h1 {
-    font-family: var(--sans);
-
-    font-size: clamp(5rem, 50vw, 9rem);
-
-    line-height: 0.88;
-    font-weight: 500;
-
-    letter-spacing: -0.055em;
-
-    margin: 28px 0 5px;
-    position: relative;
-    bottom: 85px;
-    right: 25px;
-}
-
-
-.hero h1 span {
-    display: block;
-    color: var(--blue);
-}
-
-.hero-description {
-    position: relative;
-    font-family: var(--serif);
-    right: 27px;
-    bottom: 110px;
-
-    font-size: 2.2rem;
-    line-height: 1.6;
-
-    color: #4d4b45;
-}
-
-.hero-description span {
-    color: #032f70 !important;
-}
-
-.hero-tags {
-    position: relative;
-    left: 810px;
-    bottom: 0.1px;
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 9px;
-    margin-top: 95px;
-}
-
-
-
-.hero-tags span {
-    padding: 8px 13px;
-
-    border: 1px solid var(--line);
-
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-
-    background: rgba(250, 247, 240, 0.45);
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.hero-tags span:hover {
-    transform: translateY(-3px);
-    border-color: var(--copper);
-}
-
-.hero-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 50px;
-    left: 50px;
-}
-
-.button {
-    text-decoration: none;
-
-    padding: 13px 20px;
-
-    font-size: 0.75rem;
-    font-weight: 600;
-
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease,
-        color 0.3s ease;
-}
-
-.button:hover {
-    transform: translateY(-3px);
-}
-
-.button-primary {
-    background: var(--ink);
-    color: var(--cream);
-}
-
-.button-primary span {
-    margin-left: 12px;
-}
-
-.button-secondary {
-    border: 1px solid var(--ink);
-    color: var(--ink);
-}
-
-.button-secondary:hover {
-    background: var(--ink);
-    color: var(--cream);
-}
-
-.hero-coordinate {
-    position: absolute;
-    right: 56.7vw;
-    top: 490px;
-
-    display: flex;
-    flex-direction: column;
-
-    text-align: right;
-
-
-    font-size: 1.15rem;
-    letter-spacing: 0.14em;
-
-    color: var(--extra);
-    white-space: nowrap;
-}
-
-.scroll-indicator span {
-    width: 32px;
-    height: 1px;
-
-    background: var(--copper);
-
-    animation: scrollPulse 0.5s infinite;
-}
-
-@keyframes scrollPulse {
-    0%, 100% {
-        width: 20px;
-        opacity: 0.9;
-    }
-
-    50% {
-        width: 40px;
-        opacity: 1;
-    }
-}
-
-.hero-tags > span:first-child {
-    font-size: 1rem !important;
-}
-
-.hero-tags > span:nth-child(2) {
-    font-size: 1rem !important;
-}
-
-
-/* =========================================================
-   ATOMIC HERO ANIMATION
-   ========================================================= */
-
-.atom-animation {
-    position: absolute;
-
-    width: 390px;
-    height: 390px;
-
-    left: 67vw;
-    top: 49%;
-
-    transform: translateY(-50%);
-
-    pointer-events: none;
-
-    z-index: 1;
-
-    opacity: 0.82;
-}
-
-
-/* ---------------------------------------------------------
-   NUCLEUS
-   --------------------------------------------------------- */
-
-.atom-nucleus {
-    position: absolute;
-
-    width: 28px;
-    height: 28px;
-
-    left: 50%;
-    top: 50%;
-
-    transform: translate(-50%, -50%);
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            #f82109 5%,
-            #f0d403 25%,
-            #f6b604 70%,
-            #f87103 100%
-        );
-
-    box-shadow:
-        0 0 12px rgba(36, 75, 99, 0.25),
-        0 0 30px rgba(155, 96, 69, 0.12);
-
-    z-index: 5;
-}
-
-
-/* ---------------------------------------------------------
-   ORBITAL PATHS
-   --------------------------------------------------------- */
-
-.atom-orbit {
-    position: absolute;
-
-    left: 50%;
-    top: 50%;
-
-    width: 340px;
-    height: 150px;
-
-    border: 1px solid rgba(3, 28, 44, 0.25);
-
-    border-radius: 50%;
-
-    transform: translate(-50%, -50%);
-
-    transform-origin: center center;
-}
-
-
-/*
-    Three different orbital planes.
-*/
-
-.orbit-1 {
-    transform:
-        translate(-50%, -50%)
-        rotate(0deg);
-}
-
-.orbit-2 {
-    transform:
-        translate(-50%, -50%)
-        rotate(60deg);
-}
-
-.orbit-3 {
-    transform:
-        translate(-50%, -50%)
-        rotate(-60deg);
-}
-
-
-/* =========================================================
-   ELECTRONS
-   ========================================================= */
-
-.electron {
-    position: absolute;
-
-    left: 50%;
-    top: 50%;
-
-    width: 8px;
-    height: 8px;
-
-    margin: 0;
-
-    border-radius: 50%;
-
-    background: #eb3427;
-
-    box-shadow:
-        0 0 5px rgba(235, 13, 94, 0.65),
-        0 0 14px rgba(210, 203, 4, 0.35);
-
-    pointer-events: none;
-}
-
-
-/* ---------------------------------------------------------
-   VERY SUBTLE NUCLEUS PULSE
-   --------------------------------------------------------- */
-
-@keyframes nucleusPulse {
-
-    0%,
-    100% {
-        transform:
-            translate(-50%, -50%)
-            scale(1);
-    }
-
-    50% {
-        transform:
-            translate(-50%, -50%)
-            scale(1.08);
-    }
-}
-
-.atom-nucleus {
-    animation:
-        nucleusPulse 3s ease-in-out infinite;
-}
-
-/* =========================================================
-   1. ABOUT
-   ========================================================= */
-
-.about-section {
-    padding-top: 100px
-}
-
-.about-content {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 10vw;
-}
-
-.about-content > :first-child {
-    position: relative;
-    top: 90px;
-    left: 20px;
-}
-
-.large-text {
-    font-size: 1.3rem;
-    line-height: 1.65;
-    position: relative;
-    top: 40px;
-
-    margin-bottom: 28px;
-}
-.about-text p:not(.large-text) {
-    color: var(--muted);
-    line-height: 1.8;
-    position: relative;
-    top: 25px;
-    margin-bottom: 20px;
-}
-
-.hero-photo {
-    position: absolute;
-    right: 64vw;
-    top: 900px;
-    transform: translateY(-50%);
-
-    width: 130px;
-    height: auto;
-
-    z-index: 2;
-}
-
-.hero-photo img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-}
-
-.contact-photo {
-    position: relative;
-    left: 68vw;
-    bottom: 454px;
-    transform: translateY(50%);
-
-    width: 200px;
-    height: auto;
-
-    z-index: 2;
-}
-
-.contact-photo img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-}
-
-
-/* =====================================================
-   2. SKILLS SECTION — INDEPENDENT CONTROLS
-   ===================================================== */
-
-.skills-section {
-    position: relative;
-    padding-top: 120px;
-    padding-bottom: 120px;
-}
-
-/* ---------- Skills section title ---------- */
-
-.skills-section .section-label {
-    position: relative;
-    top: 0px;
-    left: 0px;
-
-    font-size: 0.85rem;
-}
-
-.skills-section .section-heading {
-    position: relative;
-    top: 10px;
-    left: 0px;
-
-    text-align: center;
-}
-
-/* Small heading: "AREAS OF EXPLORATION" */
-
-.skills-section .small-heading {
-    position: relative;
-    bottom: 50px;
-    left: 0px;
-
-    font-size: 0.85rem;
-}
-
-/* Main heading: "Where physics meets computation." */
-
-.skills-section .section-heading h2 {
-    position: relative;
-    bottom: 40px;
-    left: 0px;
-
-    font-family: var(--serif);
-    font-size: 3.5rem;
-    line-height: 1.1;
-    font-weight: 500;
-}
-
-/* ---------- Skills cards ---------- */
-
-.skills-section .research-grid {
-    position: relative;
-    bottom: 30px;
-    left: 0px;
-
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-}
-
-/* Individual skill card */
-
-.skills-section .research-item {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    padding: 35px;
-}
-
-/* Skill number: 01, 02, 03, 04 */
-
-.skills-section .research-number {
-    position: relative;
-    top: 0px;
-    left: 0px;
-    font-size: 0.001rem;
-}
-
-/* Skill title */
-
-.skills-section .research-item h3 {
-    position: relative;
-    bottom: 5px;
-    left: 0px;
-
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    line-height: 1.1;
-    font-weight: 500;
-    margin-top: 20px;
-}
-
-/* Skill description */
-
-.skills-section .research-item p {
-    position: relative;
-    top: 0px;
-    left: 0px;
-
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-top: 15px;
-}
-
-/* Symbols: ψ, ◈, ↑↓, ⇄ */
-
-.skills-section .research-symbol {
-    position: relative;
-    top: 0px;
-    right: 0px;
-    font-size: 0.1rem;
-}
-
-.skills-section .skill-list {
-    display: flex;
-    flex-direction: column;
-
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.skills-section .skill-list span {
-    display: block;
-    font-family: var(--sans);
-    font-size: 0.95rem;
-    line-height: 1.4;
-    color: #f91c0c;
-}
-
-/* =========================================================
-   4. RESEARCH INTERESTS — INDEPENDENT CONTROLS
-   ========================================================= */
-
-.research-section {
-    position: relative;
-
-    padding-top: 80px;
-    padding-bottom: 120px;
-
-    border-top: 1px solid var(--line);
-}
-
-/* ---------- Section label ---------- */
-
-.research-section .section-label {
-    position: relative;
-
-    top: 10px;
-    left: 0px;
-
-    font-size: 0.85rem;
-}
-
-/* ---------- Section heading ---------- */
-
-.research-section .section-heading {
-    position: relative;
-
-    top: 50px;
-    left: 0px;
-
-    text-align: center;
-}
-
-/* Small heading:
-   "AREAS OF EXPLORATION"
-*/
-
-.research-section .small-heading {
-    position: relative;
-
-    bottom: 70px;
-    left: 0px;
-
-    font-size: 0.85rem;
-}
-
-/* Main heading:
-   "Where physics meets computation."
-*/
-
-.research-section .section-heading h2 {
-    position: relative;
-    bottom: 85px;
-    left: 0px;
-
-    font-family: var(--serif)
-
-    font-size: 3.5rem;
-    line-height: 1.1;
-    font-weight: 500;
-}
-
-
-/* =========================================================
-   RESEARCH CARDS
-   ========================================================= */
-
-.research-section .research-grid {
-    position: relative;
-
-    bottom: 100px;
-    left: 0px;
-
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 30px;
-
-    margin-top: 90px;
-}
-
-
-/* ---------- Individual research card ---------- */
-
-.research-section .research-item {
-    position: relative;
-
-    min-height: 330px;
-
-    top: 0px;
-    left: 0px;
-
-    padding: 35px;
-
-    border: 1px solid var(--line);
-
-    overflow: hidden;
-
-    transition:
-        background 0.5s ease,
-        transform 0.5s ease;
-}
-
-
-/* ---------- Card hover ---------- */
-
-.research-section .research-item:hover {
-    background: rgba(250, 247, 240, 0.75);
-
-    transform: translateY(-5px);
-}
-
-
-/* ---------- Research number ---------- */
-
-.research-section .research-number {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    font-size: 0.68rem;
-
-    color: var(--copper);
-
-    letter-spacing: 0.1em;
-}
-
-
-/* ---------- Research title ---------- */
-
-.research-section .research-item h3 {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    margin-top: 45px;
-
-    max-width: 300px;
-
-    font-family: var(--serif);
-
-    font-size: 2rem;
-    line-height: 1.05;
-    font-weight: 500;
-}
-
-
-/* ---------- Research description ---------- */
-
-.research-section .research-item p {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    max-width: 380px;
-
-    margin-top: 22px;
-
-    color: var(--muted);
-
-    font-family: var(--sans);
-
-    font-size: 1rem;
-    line-height: 1.7;
-}
-
-
-/* ---------- Research symbol ---------- */
-
-.research-section .research-symbol {
-    position: absolute;
-
-    right: 35px;
-    bottom: 25px;
-
-    font-family: var(--serif);
-
-    font-size: 4rem;
-
-    color: rgba(36, 75, 99, 0.13);
-
-    transition:
-        transform 0.6s ease,
-        color 0.6s ease;
-}
-
-
-/* ---------- Symbol hover ---------- */
-
-.research-section .research-item:hover .research-symbol {
-    transform:
-        translateY(-10px)
-        rotate(5deg);
-
-    color: rgba(155, 96, 69, 0.3);
-}
-
-/* =========================================================
-   PROJECTS — CARD LAYOUT
-   ========================================================= */
-
-.projects-section {
-    position: relative;
-    padding-top: 100px;
-    padding-bottom: 120px;
-}
-
-/* Section label */
-.projects-section .section-label {
-    position: relative;
-    top: 0px;
-    left: 0px;
-    font-size: 0.85rem;
-}
-
-/* Section heading */
-.projects-section .section-heading {
-    position: relative;
-    top: 40px;
-    left: 0px;
-    text-align: center;
-}
-
-.projects-section .small-heading {
-    position: relative;
-    bottom: 90px;
-    left: 0px;
-    font-size: 0.85rem;
-}
-
-.projects-section .section-heading h2 {
-    position: relative;
-    bottom: 95px;
-    left: 0px;
-
-    font-family: var(--serif);
-    font-size: 3.5rem;
-    line-height: 1.1;
-    font-weight: 500;
-}
-
-/* Project cards */
-.projects-section .project-list {
-    position: relative;
-    bottom: 120px;
-    left: 0px;
-
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-
-    margin-top: 90px;
-}
-
-/* Individual card */
-.projects-section .project {
-    position: relative;
-
-    display: block;
-
-    min-height: 330px;
-
-    padding: 35px;
-
-    border: 1px solid var(--line);
-
-    transition:
-        background 0.5s ease,
-        transform 0.5s ease;
-}
-
-/* Remove old horizontal-list behavior */
-.projects-section .project:last-child {
-    border-bottom: 1px solid var(--line);
-}
-
-.projects-section .project:hover {
-    padding-left: 35px;
-    transform: translateY(-5px);
-    background: rgba(250, 247, 240, 0.75);
-}
-
-/* Project number / metadata */
-.projects-section .project-meta {
-    position: relative;
-    top: 0px;
-    left: 0px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-}
-
-/* Project title */
-.projects-section .project-main h3 {
-    position: relative;
-    top: 0px;
-    left: 0px;
-
-    margin-top: 45px;
-
-    font-family: var(--serif);
-    font-size: 1.5rem;
-    line-height: 1.1;
-    font-weight: 500;
-}
-
-/* Colored part of title */
-.projects-section .project-main h3 span {
-    color: var(--blue);
-}
-
-/* Project description */
-.projects-section .project-main p {
-    position: relative;
-    top: 0px;
-    left: 0px;
-
-    max-width: 380px;
-
-    margin-top: 18px;
-
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.7;
-
-    color: var(--muted);
-}
-
-/* Arrow */
-.projects-section .project-arrow {
-    position: absolute;
-    right: 25px;
-    bottom: 20px;
-    font-size: 1.5rem;
-}
-
-/* Hide arrow movement from old layout */
-.projects-section .project:hover .project-arrow {
-    transform: translate(5px, -5px);
-    color: var(--copper);
-}
-
-/* =========================================================
-   BEYOND PHYSICS — INDEPENDENT CONTROLS
-   ========================================================= */
-
-.beyond-section {
-    position: relative;
-
-    padding-top: 120px;
-    padding-bottom: 120px;
-
-    border-top: 1px solid var(--line);
-}
-
-
-/* ---------- Section label ---------- */
-
-.beyond-section .section-label {
-    position: relative;
-
-    bottom: 25px;
-    left: 0px;
-
-    font-size: 0.85rem;
-}
-
-
-/* ---------- Section heading ---------- */
-
-.beyond-section .section-heading {
-    position: relative;
-
-    bottom: 20px;
-    left: 0px;
-
-    text-align: center;
-}
-
-
-/* ---------- Small heading ---------- */
-
-.beyond-section .small-heading {
-    position: relative;
-
-    bottom: 50px;
-    left: 0px;
-
-    font-size: 0.85rem;
-}
-
-
-/* ---------- Main heading ---------- */
-
-.beyond-section .section-heading h2 {
-    position: relative;
-
-    bottom: 58px;
-    left: 0px;
-
-    font-family: var(--serif);
-
-    font-size: 3.5rem;
-    line-height: 1.1;
-    font-weight: 500;
-}
-
-
-/* =========================================================
-   BEYOND PHYSICS CARDS
-   ========================================================= */
-
-.beyond-grid {
-    position: relative;
-
-    bottom: 150px;
-    left: 0px;
-
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 30px;
-
-    margin-top: 90px;
-}
-
-
-/* ---------- Individual card ---------- */
-
-.beyond-item {
-    position: relative;
-
-    min-height: 330px;
-
-    padding: 35px;
-
-    border: 1px solid var(--line);
-
-    overflow: hidden;
-
-    transition:
-        background 0.5s ease,
-        transform 0.5s ease;
-}
-
-
-/* ---------- Card hover ---------- */
-
-.beyond-item:hover {
-    background: rgba(250, 247, 240, 0.75);
-
-    transform: translateY(-5px);
-}
-
-
-/* ---------- Number ---------- */
-
-.beyond-number {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    font-size: 0.68rem;
-
-    color: var(--copper);
-
-    letter-spacing: 0.1em;
-}
-
-
-/* ---------- Title ---------- */
-
-.beyond-item h3 {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    margin-top: 45px;
-
-    max-width: 300px;
-
-    font-family: var(--serif);
-
-    font-size: 1.5rem;
-    line-height: 1.05;
-    font-weight: 500;
-}
-
-
-/* ---------- Description ---------- */
-
-.beyond-item p {
-    position: relative;
-
-    top: 0px;
-    left: 0px;
-
-    max-width: 380px;
-
-    margin-top: 22px;
-
-    color: var(--muted);
-
-    font-family: var(--sans);
-
-    font-size: 1rem;
-    line-height: 1.7;
-}
-
-
-/* ---------- Symbol ---------- */
-
-.beyond-symbol {
-    position: absolute;
-
-    right: 35px;
-    bottom: 25px;
-
-    font-family: var(--serif);
-
-    font-size: 4rem;
-
-    color: rgba(36, 75, 99, 0.13);
-
-    transition:
-        transform 0.6s ease,
-        color 0.6s ease;
-}
-
-
-/* ---------- Symbol hover ---------- */
-
-.beyond-item:hover .beyond-symbol {
-    transform:
-        translateY(-10px)
-        rotate(5deg);
-
-    color: rgba(155, 96, 69, 0.3);
-}
-
-
-
-/* =========================================================
-   CONTACT
-   ========================================================= */
-
-.contact-section {
-    border-top: 10px solid var(--line);
-
-    min-height: 75vh;
-
-    display: flex;
-    align-items: center;
-}
-
-.contact-inner {
-    max-width: 900px;
-}
-
-.contact-inner h2 {
-    font-family: var(--serif);
-
-    font-size: clamp(3.5rem, 8vw, 8rem);
-
-    line-height: 0.95;
-
-    font-weight: 500;
-
-    letter-spacing: -0.05em;
-
-    margin: 25px 0;
-}
-
-.contact-inner h2 em {
-    color: var(--blue);
-    font-style: normal;
-}
-
-.contact-inner > p:not(.small-heading) {
-    max-width: 550px;
-
-    color: var(--muted);
-
-    line-height: 1.7;
-}
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-
-    gap: 25px;
-
-    margin-top: 45px;
-}
-
-.contact-links a {
-    color: var(--ink);
-
-    text-decoration: none;
-
-    font-size: 0.75rem;
-
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-
-    border-bottom: 1px solid var(--ink);
-
-    padding-bottom: 5px;
-
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.contact-links a:hover {
-    color: var(--copper);
-    border-color: var(--copper);
-}
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-footer {
-    border-top: 1px solid var(--line);
-
-    padding: 30px 5vw;
-
-    display: flex;
-    justify-content: space-between;
-
-    font-size: 0.65rem;
-
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-
-    color: var(--muted);
-}
-
-
-
-
-
-
-
-
-/* =========================================================
-   MOBILE SYSTEM
-   RAVI KANT JHA — PHONE VERSION
-   ========================================================= */
-
-/*
-   IMPORTANT:
-
-   This section controls ONLY screens <= 768px.
-
-   Desktop design remains controlled by the CSS above.
-
-   Main mobile controls:
-   1. Navigation
-   2. Hero
-   3. About
-   4. Skills
-   5. Projects
-   6. Research Interests
-   7. Beyond Physics
-   8. Contact
-   9. Footer
-   10. Mobile atom
-*/
-
-
-@media (max-width: 768px) {
-
-
-    /* =====================================================
-       01. GLOBAL MOBILE SETTINGS
-       ===================================================== */
-
-    html {
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    body {
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    main {
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    section {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-
-
-    /* =====================================================
-       02. NAVIGATION
-       ===================================================== */
-
-    .navbar {
-        height: 68px;
-
-        padding: 0 20px;
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        background: rgba(163, 217, 245, 0.88);
-
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-    }
-
-
-    /* Logo */
-
-    .logo {
-        font-size: 0.95rem;
-        letter-spacing: 0.07em;
-        white-space: nowrap;
-    }
-
-
-    /* Desktop navigation becomes mobile menu */
-
-    .nav-links {
-        position: absolute;
-
-        top: 68px;
-        left: 0;
-
-        width: 100%;
-
-        display: none;
-        flex-direction: column;
-
-        gap: 0;
-
-        padding: 12px 20px 18px;
-
-        background: rgba(217, 244, 248, 0.97);
-
-        border-bottom: 1px solid var(--line);
-
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-
-        box-sizing: border-box;
-    }
-
-
-    .nav-links.mobile-open {
-        display: flex;
-    }
-
-
-    .nav-links a {
-        display: block;
-
-        padding: 13px 5px;
-
-        font-size: 0.75rem;
-
-        letter-spacing: 0.08em;
-
-        border-bottom: 1px solid rgba(8, 227, 92, 0.08);
-    }
-
-
-    .nav-links a:last-child {
-        border-bottom: none;
-    }
-
-
-    /* CV */
-
-    .nav-cv {
-        display: none;
-    }
-
-
-    /* Mobile menu button */
-
-    .mobile-menu-toggle {
-        display: none;
-
-        width: 38px;
-        height: 38px;
-
-        align-items: center;
-        justify-content: center;
-
-        flex-direction: column;
-
-        gap: 5px;
-
-        border: 1px solid var(--ink);
-
-        background: transparent;
-
-        cursor: pointer;
-    }
-
-
-    .mobile-menu-toggle span {
-        display: block;
-
-        width: 17px;
-        height: 1px;
-
-        background: var(--ink);
-
-        transition:
-            transform 0.3s ease,
-            opacity 0.3s ease;
-    }
-
-
-    .mobile-menu-toggle.active span:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
-    }
-
-
-    .mobile-menu-toggle.active span:nth-child(2) {
-        opacity: 0;
-    }
-
-
-    .mobile-menu-toggle.active span:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
-    }
-
-
-    /* =====================================================
-       03. HERO
-       ===================================================== */
-
-    .hero {
-        width: 100%;
-        max-width: 100%;
-
-        min-height: 100svh;
-
-        margin: 0;
-
-        padding: 110px 24px 70px;
-
-        display: flex;
-        flex-direction: column;
-
-        align-items: flex-start;
-        justify-content: center;
-
-        position: relative;
-
-        box-sizing: border-box;
-    }
-
-
-    .hero-content {
-        width: 100%;
-        max-width: 100%;
-
-        position: relative;
-
-        top: auto;
-        right: auto;
-        left: auto;
-        bottom: auto;
-
-        z-index: 3;
-    }
-
-
-    /* Name */
-
-    .hero h1 {
-        width: 120%;
-
-        font-size: clamp(4rem, 15vw, 6rem);
-
-        line-height: 0.9;
-
-        letter-spacing: -0.055em;
-
-        margin: 0 0 28px;
-
-        position: relative;
-
-        top: auto;
-        left: 8px;
-        bottom: 15px;
-
-        word-break: normal;
-    }
-
-
-    /* Hero description */
-
-    .hero-subtext {
-        position: relative;
-
-        top: auto;
-        left: auto;
-
-        width: 100%;
-
-        margin-bottom: 28px;
-    }
-
-
-    .hero-description {
-        display: block;
-
-        position: relative;
-
-        right: auto;
-        bottom: auto;
-
-        width: 100%;
-
-        font-family: var(--serif);
-
-        font-size: clamp(1.25rem, 5vw, 1.7rem);
-
-        line-height: 1.45;
-
-        color: #4d4b45;
-    }
-
-
-    .hero-description span {
-        color: #032f70 !important;
-    }
-
-
-    /* Hero tags */
-
-    .hero-tags {
-        position: relative;
-
-        left: auto;
-        right: auto;
-        bottom: auto;
-        top: auto;
-
-        width: 100%;
-
-        display: flex;
-        flex-wrap: wrap;
-
-        gap: 8px;
-
-        margin: 0 0 28px;
-    }
-
-
-    .hero-tags span,
-    .hero-tags > span:first-child,
-    .hero-tags > span:nth-child(2) {
-        font-size: 0.7rem !important;
-
-        padding: 7px 10px;
-
-        line-height: 1.3;
-    }
-
-
-    /* Hero button */
-
-    .hero-actions {
-        position: relative;
-
-        left: auto;
-        right: auto;
-        top: auto;
-        bottom: auto;
-
-        display: flex;
-
-        margin: 0;
-
-        gap: 10px;
-    }
-
-
-    .button {
-        display: inline-flex;
-
-        align-items: center;
-        justify-content: center;
-
-        padding: 12px 16px;
-
-        font-size: 0.68rem;
-
-        line-height: 1.3;
-    }
-
-
-    /* IIT Mandi */
-
-    .hero-coordinate {
-        position: absolute;
-
-        left: 24px;
-        bottom: 222px;
-
-        width: calc(100% - 48px);
-
-        display: block;
-
-        text-align: left;
-
-        font-size: 1.8rem;
-        color: var(--extra);
-
-        white-space: normal;
-    }
-
-
-    .hero-coordinate > div {
-        display: none;
-    }
-
-
-
-/* =========================================================
-PHONE — MOVE HOME TEXT DOWN
-========================================================= */
-
-@media (max-width: 768px) {
-
-    /* Tagline */
-    .hero-subtext {
-        position: absolute !important;
-        top: 40px !important;
-        left: 12px !important;
-    }
-
-    /* DFT + Computational Condensed Matter Physics */
-    .hero-tags {
-        position: relative !important;
-        top: 170px !important;
-        left: 0 !important;
-    }
-
-    /* Scroll to Explore More button */
-    .hero-actions {
-        position: relative !important;
-        top: 180px !important;
-        left: 40px !important;
-    }
-
-    .hero-coordinate {
-        position: absolute !important;
-        font-size: 1rem !important;
-
-        right: auto !important;
-        left: 33px !important;
-        top: 66.5% !important;
-    }
-
-}
-
-
-
-
-
-    /* =====================================================
-       04. HERO ATOM
-       ===================================================== */
-
-    /*
-       On mobile the atom becomes a subtle background
-       element instead of competing with the text.
-    */
-
-    .hero .atom-animation {
-        display: block;
-
-        width: 250px;
-        height: 250px;
-
-        left: auto;
-        left: 60px;
-        top: 74%;
-
-        transform: translateY(-50%);
-
-        opacity: 0.10;
-
-        z-index: 1;
-
-        pointer-events: none;
-    }
-
-
-    .hero .atom-orbit {
-        width: 220px;
-        height: 100px;
-    }
-
-
-    .hero .electron {
-        width: 6px;
-        height: 6px;
-    }
-
-
-    .hero .atom-nucleus {
-        width: 20px;
-        height: 20px;
-    }
-
-
-    /* =====================================================
-       05. PROFILE PHOTO
-       ===================================================== */
-
-    .hero-photo {
-        position: relative;
-
-        left: 10%;
-
-        top: auto;
-        bottom: 390px;
-
-        width: 185px;
-        height: auto;
-
-        transform: none;
-
-        z-index: 4;
-    }
-
-
-    .hero-photo img {
-        width: 1000%;
-        height: auto;
-    }
-
-
-    /*
-       The contact photo was positioned at 5344px
-       on desktop. It must NOT remain absolutely
-       positioned on mobile.
-    */
-
-    .contact-photo {
-        display: none;
-
-        position: static;
-
-        width: 100%;
-        height: auto;
-
-        transform: none;
-    }
-
-
-    /* =====================================================
-       06. GENERAL SECTIONS
-       ===================================================== */
-
-    .section {
-        width: 100%;
-        max-width: 100%;
-
-        margin: 0;
-
-        padding: 90px 24px;
-
-        box-sizing: border-box;
-    }
-
-
-    .section-label {
-        margin-bottom: 40px;
-
-        gap: 10px;
-
-        font-size: 0.65rem;
-
-        letter-spacing: 0.13em;
-    }
-
-
-    .section-heading {
-        width: 100%;
-    }
-
-
-    .section-heading h2 {
-        width: 100%;
-
-        font-size: clamp(2.3rem, 10vw, 3.5rem);
-
-        line-height: 1.05;
-
-        letter-spacing: -0.035em;
-    }
-
-
-    .small-heading {
-        font-size: 0.7rem;
-
-        line-height: 1.4;
-
-        letter-spacing: 0.13em;
-    }
-
-
-/* =========================================================
-   MOBILE NAVIGATION — FINAL OVERRIDE
-   ========================================================= */
-
-
-
-.mobile-menu-toggle {
-    display: none;
-}
-
-@media (max-width: 768px) {
-
-    .navbar {
-        height: 78px;
-        padding: 0 6vw;
-        position: fixed;
-        z-index: 1000;
-    }
-
-    /* SHOW HAMBURGER */
-    .mobile-menu-toggle {
-        display: flex !important;
-
-        position: relative;
-        z-index: 2000;
-
-        width: 44px;
-        height: 44px;
-
-        margin-left: auto;
-
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 5px;
-
-        padding: 0;
-
-        border: 1px solid var(--blue);
-        border-radius: 4px;
-
-        background: rgba(217, 244, 248, 0.9);
-
-        cursor: pointer;
-    }
-
-    .mobile-menu-toggle span {
-        display: block !important;
-
-        width: 22px;
-        height: 2px;
-
-        background: var(--ink);
-
-        border-radius: 2px;
-    }
-
-    /* HIDE DESKTOP LINKS */
-    .nav-links {
-        display: none !important;
-    }
-
-    /* SHOW LINKS WHEN BUTTON IS CLICKED */
-    .nav-links.mobile-open {
-        display: flex !important;
-
-        position: fixed;
-
-        top: 78px;
-        left: 0;
-
-        width: 100%;
-
-        flex-direction: column;
-        gap: 0;
-
-        padding: 10px 6vw 20px;
-
-        background: rgba(217, 244, 248, 0.98);
-
-        border-bottom: 1px solid var(--line);
-
-        z-index: 1500;
-    }
-
-    .nav-links.mobile-open a {
-        display: block !important;
-
-        padding: 14px 0;
-
-        color: var(--ink);
-        text-decoration: none;
-
-        font-size: 1rem;
-    }
-
-    /* HIDE CV ON PHONE */
-    .nav-cv {
-        display: none !important;
-    }
-}
-
-
-
-    /* =====================================================
-       07. ABOUT
-       ===================================================== */
-
-    .about-section {
-        padding-top: 90px;
-        padding-bottom: 90px;
-    }
-
-
-    .about-content {
-        display: flex;
-
-        flex-direction: column;
-
-        gap: 40px;
-
-        width: 100%;
-    }
-
-
-    .about-content > :first-child {
-        position: static;
-
-        width: 100%;
-    }
-
-
-    .about-text {
-        width: 100%;
-    }
-
-
-    .about-text .large-text {
-        position: static;
-
-        font-size: 1.1rem;
-
-        line-height: 1.65;
-
-        margin-bottom: 25px;
-    }
-
-
-    .about-text p:not(.large-text) {
-        position: static;
-
-        font-size: 0.95rem;
-
-        line-height: 1.75;
-
-        margin-bottom: 20px;
-    }
-
-
-    /* =====================================================
-       08. SKILLS
-       ===================================================== */
-
-    .skills-section {
-        padding-top: 90px;
-        padding-bottom: 90px;
-    }
-
-
-    .skills-section .section-label,
-    .skills-section .section-heading,
-    .skills-section .small-heading,
-    .skills-section .section-heading h2 {
-        position: static;
-    }
-
-
-    .skills-section .section-heading {
-        text-align: left;
-
-        margin-bottom: 45px;
-    }
-
-
-    .skills-section .small-heading {
-        margin-bottom: 14px;
-    }
-
-
-    .skills-section .section-heading h2 {
-        font-size: clamp(2.4rem, 10vw, 3.5rem);
-    }
-
-
-    .skills-section .research-grid {
-        position: static;
-
-        display: grid;
-
-        grid-template-columns: 1fr;
-
-        gap: 16px;
-
-        width: 100%;
-    }
-
-
-    .skills-section .research-item {
-        position: relative;
-
-        width: 100%;
-
-        padding: 25px;
-
-        border: 1px solid var(--line);
-
-        box-sizing: border-box;
-    }
-
-
-    .skills-section .research-number {
-        display: block;
-
-        font-size: 0.65rem;
-    }
-
-
-    .skills-section .research-item h3 {
-        position: static;
-
-        margin: 22px 0 15px;
-
-        font-size: 1.4rem;
-    }
-
-
-    .skills-section .skill-list {
-        margin-top: 0;
-
-        gap: 7px;
-    }
-
-
-    .skills-section .skill-list span {
-        font-size: 0.9rem;
-
-        line-height: 1.45;
-
-        color: #f91c0c;
-    }
-
-
-    .skills-section .research-symbol {
-        position: absolute;
-
-        right: 22px;
-        bottom: 18px;
-
-        font-size: 2rem;
-    }
-
-
-    /* =====================================================
-       09. RESEARCH INTERESTS
-       ===================================================== */
-
-    .research-section {
-        padding-top: 90px;
-        padding-bottom: 90px;
-    }
-
-
-    .research-section .section-label,
-    .research-section .section-heading,
-    .research-section .small-heading,
-    .research-section .section-heading h2 {
-        position: static;
-    }
-
-
-    .research-section .section-heading {
-        text-align: left;
-
-        margin-bottom: 45px;
-    }
-
-
-    .research-section .small-heading {
-        margin-bottom: 14px;
-    }
-
-
-    .research-section .section-heading h2 {
-        font-size: clamp(2.3rem, 10vw, 3.5rem);
-    }
-
-
-    .research-section .research-grid {
-        position: static;
-
-        display: grid;
-
-        grid-template-columns: 1fr;
-
-        gap: 16px;
-
-        margin-top: 0;
-    }
-
-
-    .research-section .research-item {
-        min-height: 0;
-
-        width: 100%;
-
-        padding: 25px;
-
-        box-sizing: border-box;
-    }
-
-
-    .research-section .research-item h3 {
-        position: static;
-
-        margin-top: 28px;
-
-        max-width: none;
-
-        font-size: 1.6rem;
-
-        line-height: 1.1;
-    }
-
-
-    .research-section .research-item p {
-        position: static;
-
-        max-width: none;
-
-        margin-top: 18px;
-
-        font-size: 0.92rem;
-
-        line-height: 1.7;
-    }
-
-
-    .research-section .research-symbol {
-        right: 22px;
-        bottom: 18px;
-
-        font-size: 3rem;
-    }
-
-
-    /* =====================================================
-       10. PROJECTS
-       ===================================================== */
-
-    .projects-section {
-        padding-top: 90px;
-        padding-bottom: 90px;
-    }
-
-
-    .projects-section .section-label,
-    .projects-section .section-heading,
-    .projects-section .small-heading,
-    .projects-section .section-heading h2 {
-        position: static;
-    }
-
-
-    .projects-section .section-heading {
-        text-align: left;
-
-        margin-bottom: 45px;
-    }
-
-
-    .projects-section .small-heading {
-        margin-bottom: 14px;
-    }
-
-
-    .projects-section .section-heading h2 {
-        font-size: clamp(2.3rem, 10vw, 3.5rem);
-    }
-
-
-    .projects-section .project-list {
-        position: static;
-
-        display: grid;
-
-        grid-template-columns: 1fr;
-
-        gap: 16px;
-
-        margin-top: 0;
-    }
-
-
-    .projects-section .project {
-        width: 100%;
-
-        min-height: 0;
-
-        padding: 25px;
-
-        box-sizing: border-box;
-    }
-
-
-    .projects-section .project-meta {
-        position: static;
-
-        gap: 7px;
-
-        font-size: 0.62rem;
-
-        line-height: 1.4;
-    }
-
-
-    .projects-section .project-main h3 {
-        position: static;
-
-        margin-top: 28px;
-
-        font-size: 1.55rem;
-
-        line-height: 1.1;
-    }
-
-
-    .projects-section .project-main p {
-        position: static;
-
-        max-width: none;
-
-        margin-top: 16px;
-
-        font-size: 0.92rem;
-
-        line-height: 1.7;
-    }
-
-
-    .projects-section .project-arrow {
-        right: 20px;
-        bottom: 18px;
-
-        font-size: 1.25rem;
-    }
-
-
-    /* =====================================================
-       11. BEYOND PHYSICS
-       ===================================================== */
-
-    .beyond-section {
-        padding-top: 90px;
-        padding-bottom: 90px;
-    }
-
-
-    .beyond-section .section-label,
-    .beyond-section .section-heading,
-    .beyond-section .small-heading,
-    .beyond-section .section-heading h2 {
-        position: static;
-    }
-
-
-    .beyond-section .section-heading {
-        text-align: left;
-
-        margin-bottom: 45px;
-    }
-
-
-    .beyond-section .small-heading {
-        margin-bottom: 14px;
-    }
-
-
-    .beyond-section .section-heading h2 {
-        font-size: clamp(2.3rem, 10vw, 3.5rem);
-    }
-
-
-    .beyond-grid {
-        position: static;
-
-        display: grid;
-
-        grid-template-columns: 1fr;
-
-        gap: 16px;
-
-        margin-top: 0;
-    }
-
-
-    .beyond-item {
-        width: 100%;
-
-        min-height: 0;
-
-        padding: 25px;
-
-        box-sizing: border-box;
-    }
-
-
-    .beyond-number {
-        font-size: 0.65rem;
-    }
-
-
-    .beyond-item h3 {
-        position: static;
-
-        max-width: none;
-
-        margin-top: 28px;
-
-        font-size: 1.55rem;
-
-        line-height: 1.1;
-    }
-
-
-    .beyond-item p {
-        position: static;
-
-        max-width: none;
-
-        margin-top: 18px;
-
-        font-size: 0.92rem;
-
-        line-height: 1.7;
-    }
-
-
-    .beyond-symbol {
-        right: 22px;
-        bottom: 18px;
-
-        font-size: 3rem;
-    }
-
-
-    /* =====================================================
-       12. CONTACT
-       ===================================================== */
-
-    /*
-       Your HTML uses .contacts-section
-       while your desktop CSS uses .contact-section.
-
-       This mobile rule intentionally targets the
-       actual HTML class.
-    */
-
-    .contacts-section {
-        width: 100%;
-
-        min-height: auto;
-
-        padding: 100px 24px 90px;
-
-        display: block;
-
-        border-top: 1px solid var(--line);
-    }
-
-
-    .contact-inner {
-        width: 100%;
-
-        max-width: none;
-    }
-
-
-    .contact-inner h2 {
-        font-size: clamp(3rem, 14vw, 5rem);
-
-        line-height: 0.95;
-
-        margin: 22px 0 28px;
-
-        letter-spacing: -0.045em;
-    }
-
-
-    .contact-inner > a {
-        display: block;
-
-        width: 100%;
-
-        color: var(--muted);
-
-        text-decoration: none;
-
-        line-height: 1.7;
-
-        font-size: 0.92rem;
-    }
-
-
-    .contact-links {
-        display: flex;
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 18px;
-
-        margin-top: 35px;
-    }
-
-
-    .contact-links p {
-        font-size: 0.9rem;
-
-        line-height: 1.5;
-
-        word-break: break-word;
-    }
-
-
-    .contact-links a {
-        font-size: 0.7rem;
-
-        padding-bottom: 4px;
-    }
-
-    
-/* =========================================================
-   PHONE — CONTACT PHOTO
-   ========================================================= */
-
-@media screen and (max-width: 768px) {
-
-    .contact-photo {
-        display: block !important;
-
-        position: relative !important;
-
-        width: 130px !important;
-        height: auto !important;
-
-        left: 65px !important;
-        bottom: 200px !important;
-
-        margin: 50px auto 0 !important;
-
-        transform: none !important;
-
-        opacity: 1 !important;
-        visibility: visible !important;
-
-        z-index: 20 !important;
-    }
-
-    .contact-photo img {
-        display: block !important;
-
-        width: 100% !important;
-        height: auto !important;
-
-        max-width: 100% !important;
-
-        object-fit: contain !important;
-
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-
-}
-
-    /* =====================================================
-       13. FOOTER
-       ===================================================== */
-
-    footer {
-        width: 100%;
-
-        padding: 25px 24px;
-
-        display: flex;
-
-        flex-direction: column;
-
-        gap: 10px;
-
-        font-size: 0.58rem;
-
-        line-height: 1.5;
-
-        box-sizing: border-box;
-    }
-
-
-    /* =====================================================
-       14. MOBILE CANVAS
-       ===================================================== */
-
-    #scienceCanvas {
-        opacity: 0.35;
-    }
-
-
-}
-
-
-/* =========================================================
-   SMALL PHONES
-   <= 480px
-   ========================================================= */
-
-@media (max-width: 480px) {
-
-
-    /* Hero */
-
-    .hero {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-
-    .hero h1 {
-        font-size: clamp(3rem, 15vw, 4.5rem);
-    }
-
-
-    .hero-description {
-        font-size: 1.18rem;
-    }
-
-
-    .hero-coordinate {
-        left: 20px;
-
-        width: calc(100% - 40px);
-
-        font-size: 0.66rem;
-    }
-
-
-    .hero-photo {
-        right: 20px;
-
-        width: 72px;
-    }
-
-
-    /* Sections */
-
-    .section {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-
-    /* Cards */
-
-    .skills-section .research-item,
-    .research-section .research-item,
-    .projects-section .project,
-    .beyond-item {
-        padding: 22px;
-    }
-
-
-    /* Contact */
-
-    .contacts-section {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-
-    /* Footer */
-
-    footer {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-}
-
-/* =========================================================
-   PHONE — HERO PHOTO
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .hero-photo {
-        position: absolute !important;
-
-        width: 130px !important;
-        height: auto !important;
-
-        left: 15% !important;
-        top: 11.5% !important;
-
-        transform: translateX(50%) !important;
-
-        z-index: 10;
-    }
-
-    .hero-photo img {
-        width: 100% !important;
-        height: auto !important;
-        object-fit: cover;
-        display: block;
-    }
-
-}
+/* Text grows from its top left corner, so its left edge stays put */
+.top-name, .home-degree, .home-name, .home-tagline, .home-intro, .edu-title, .edu-subtitle, .edu-row-1, .edu-row-2, .res-title, .res-subtitle, .res-item-1, .res-item-2, .res-item-3, .res-item-4, .skill-title, .skill-subtitle, .skill-row-1, .skill-row-2, .skill-row-3, .skill-row-4, .skill-row-5, .pub-title, .pub-subtitle, .pub-heading, .pub-box, .cv-title, .cv-subtitle, .cv-heading, .proj-title, .proj-subtitle, .proj-item-1, .proj-item-2, .proj-item-3, .beyond-title, .beyond-subtitle, .beyond-item-1, .beyond-item-2, .beyond-item-3, .beyond-item-4, .footer-name, .footer-text, .footer-year { transform-origin: top left; }
+
+/* ================= LAPTOP AND DESKTOP ================= */
+@media (min-width: 761px) {
+  /* ----- Menu bar (all pages) ----- */
+  .top-name          { translate: 4px 0px; scale: 1.26; }  /* your name, top left */
+  .top-menu-button   { translate: 0px 0px; scale: 1; }  /* Menu button (narrow screens) */
+  .menu-home         { translate: 0px 0px; scale: 1; }  /* menu link: home */
+  .menu-education    { translate: 0px 0px; scale: 1; }  /* menu link: education */
+  .menu-research     { translate: 0px 0px; scale: 1; }  /* menu link: research */
+  .menu-skills       { translate: 0px 0px; scale: 1; }  /* menu link: skills */
+  .menu-publications { translate: 0px 0px; scale: 1; }  /* menu link: publications */
+  .menu-projects     { translate: 0px 0px; scale: 1; }  /* menu link: projects */
+  .menu-beyond       { translate: 0px 0px; scale: 1; }  /* menu link: beyond */
+
+  /* ----- Home page ----- */
+  .home-photo        { translate: 15.5px -77px; scale: 1.21; }  /* profile photo */
+  .home-degree       { translate: 23px -32px; scale: 1.1; }  /* degree and IIT Mandi lines */
+  .home-name         { translate: 180px -240px; scale: 2.13; }  /* big name */
+  .home-tagline      { translate: 2px -130px; scale: 1; }  /* large sentence */
+  .home-intro        { translate: 0px -130px; scale: 1.20; }  /* small paragraph */  
+  .home-atom         { translate: 100px 125px; scale: 0.8; }  /* atom */
+  .card-research     { translate: 0px 0px; scale: 1; }  /* card: Research interests */
+  .card-cv           { translate: 0px 0px; scale: 1; }  /* card: CV */
+  .card-beyond       { translate: 0px 0px; scale: 1; }  /* card: Interests beyond physics */
+  .icon-email        { translate: 188px 0px; scale: 1; }  /* logo: email */
+  .icon-linkedin     { translate: 0px 0px; scale: 1; }  /* logo: LinkedIn */
+  .icon-orcid        { translate: -5.7px 0px; scale: 1; }  /* logo: ORCID */
+  .icon-scholar      { translate: -192px 0px; scale: 1; }  /* logo: Google Scholar */
+  .icon-youtube      { translate: -316px 0px; scale: 1; }  /* logo: YouTube */
+
+  /* ----- Education page ----- */
+  .edu-title         { translate: 10px 10px; scale: 1; }  /* headline */
+  .edu-subtitle      { translate: 10px 10px; scale: 1; }  /* line under the headline */
+  .edu-row-1         { translate: 10px 20px; scale: 1; }  /* row 1 */
+  .edu-row-2         { translate: 10px 20px; scale: 1; }  /* row 2 */
+
+  /* ----- Research Interests page ----- */
+  .res-title         { translate: 10px 10px; scale: 1; }  /* headline */
+  .res-subtitle      { translate: 10px 10px; scale: 1; }  /* line under the headline */
+  .res-item-1        { translate: 10px 20px; scale: 1; }  /* interest 1 */
+  .res-item-2        { translate: 10px 20px; scale: 1; }  /* interest 2 */
+  .res-item-3        { translate: 10px 20px; scale: 1; }  /* interest 3 */
+  .res-item-4        { translate: 10px 20px; scale: 1; }  /* interest 4 */
+
+  /* ----- Skills page ----- */
+  .skill-title       { translate: 10px 10px; scale: 1; }  /* headline */
+  .skill-subtitle    { translate: 10px 10px; scale: 1; }  /* line under the headline */
+  .skill-row-1       { translate: 10px 20px; scale: 1; }  /* row 1 */
+  .skill-row-2       { translate: 10px 20px; scale: 1; }  /* row 2 */
+  .skill-row-3       { translate: 10px 20px; scale: 1; }  /* row 3 */
+  .skill-row-4       { translate: 10px 20px; scale: 1; }  /* row 4 */
+  .skill-row-5       { translate: 10px 20px; scale: 1; }  /* row 5 */
+
+  /* ----- Publications page ----- */
+  .pub-title         { translate: 10px 10px; scale: 1; }  /* headline */
+  .pub-subtitle      { translate: 10px 10px; scale: 1; }  /* line under the headline */
+  .pub-heading       { translate: 10px 10px; scale: 1; }  /* "Papers" heading */
+  .pub-box           { translate: 10px 0px; scale: 1; }  /* "No publications yet" box */
+
+  /* ----- CV page ----- */
+  .cv-title          { translate: 10px 10px; scale: 1; }  /* headline */
+  .cv-subtitle       { translate: 10px 10px; scale: 1; }  /* line under the headline */
+  .cv-heading        { translate: 10px 20px; scale: 1; }  /* "Document" heading */
+  .cv-download       { translate: 10px 10px; scale: 1; }  /* Download button */
+  .cv-open           { translate: 10px 10px; scale: 1; }  /* Open button */
+
+  /* ----- Projects page ----- */
+  .proj-title        { translate: 10px 0px; scale: 1; }  /* headline */
+  .proj-subtitle     { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .proj-item-1       { translate: 10px 20px; scale: 1; }  /* project 1 */
+  .proj-item-2       { translate: 10px 20px; scale: 1; }  /* project 2 */
+  .proj-item-3       { translate: 10px 20px; scale: 1; }  /* project 3 */
+
+  /* ----- Beyond Physics page ----- */
+  .beyond-title      { translate: 10px 10px; scale: 1; }  /* headline */
+  .beyond-subtitle   { translate: 10px 10px; scale: 1; }  /* line under the headline */
+  .beyond-item-1     { translate: 10px 20px; scale: 1; }  /* interest 1 */
+  .beyond-item-2     { translate: 10px 20px; scale: 1; }  /* interest 2 */
+  .beyond-item-3     { translate: 10px 20px; scale: 1; }  /* interest 3 */
+  .beyond-item-4     { translate: 10px 20px; scale: 1; }  /* interest 4 */
+
+  /* ----- Footer (all pages) ----- */
+  .footer-name       { translate: 0px 0px; scale: 1; }  /* name */
+  .footer-text       { translate: 0px 0px; scale: 1; }  /* middle text */
+  .footer-year       { translate: 0px 0px; scale: 1; }  /* year */
+}
+
+/* ======================== PHONE ======================= */
+@media (max-width: 760px) {
+  /* ----- Menu bar (all pages) ----- */
+  .top-name          { translate: 0px 0px; scale: 1; }  /* your name, top left */
+  .top-menu-button   { translate: 0px 0px; scale: 1; }  /* Menu button (narrow screens) */
+  .menu-home         { translate: 0px 0px; scale: 1; }  /* menu link: home */
+  .menu-education    { translate: 0px 0px; scale: 1; }  /* menu link: education */
+  .menu-research     { translate: 0px 0px; scale: 1; }  /* menu link: research */
+  .menu-skills       { translate: 0px 0px; scale: 1; }  /* menu link: skills */
+  .menu-publications { translate: 0px 0px; scale: 1; }  /* menu link: publications */
+  .menu-projects     { translate: 0px 0px; scale: 1; }  /* menu link: projects */
+  .menu-beyond       { translate: 0px 0px; scale: 1; }  /* menu link: beyond */
+
+  /* ----- Home page ----- */
+  .home-photo        { translate: 0px 0px; scale: 1; }  /* profile photo */
+  .home-degree       { translate: 0px 0px; scale: 1; }  /* degree and IIT Mandi lines */
+  .home-name         { translate: 0px 0px; scale: 1; }  /* big name */
+  .home-tagline      { translate: 0px 0px; scale: 1; }  /* large sentence */
+  .home-intro        { translate: 0px 0px; scale: 1.2; }  /* small paragraph */
+  .home-atom         { translate: 0px 0px; scale: 1; }  /* atom */
+  .card-research     { translate: 0px 0px; scale: 1; }  /* card: Research interests */
+  .card-cv           { translate: 0px 0px; scale: 1; }  /* card: CV */
+  .card-beyond       { translate: 0px 0px; scale: 1; }  /* card: Interests beyond physics */
+  .icon-email        { translate: 0px 0px; scale: 1; }  /* logo: email */
+  .icon-linkedin     { translate: 0px 0px; scale: 1; }  /* logo: LinkedIn */
+  .icon-orcid        { translate: 0px 0px; scale: 1; }  /* logo: ORCID */
+  .icon-scholar      { translate: 0px 0px; scale: 1; }  /* logo: Google Scholar */
+  .icon-youtube      { translate: 0px 0px; scale: 1; }  /* logo: YouTube */
+
+  /* ----- Education page ----- */
+  .edu-title         { translate: 0px 0px; scale: 1; }  /* headline */
+  .edu-subtitle      { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .edu-row-1         { translate: 0px 0px; scale: 1; }  /* row 1 */
+  .edu-row-2         { translate: 0px 0px; scale: 1; }  /* row 2 */
+
+  /* ----- Research Interests page ----- */
+  .res-title         { translate: 0px 0px; scale: 1; }  /* headline */
+  .res-subtitle      { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .res-item-1        { translate: 0px 0px; scale: 1; }  /* interest 1 */
+  .res-item-2        { translate: 0px 0px; scale: 1; }  /* interest 2 */
+  .res-item-3        { translate: 0px 0px; scale: 1; }  /* interest 3 */
+  .res-item-4        { translate: 0px 0px; scale: 1; }  /* interest 4 */
+
+  /* ----- Skills page ----- */
+  .skill-title       { translate: 0px 0px; scale: 1; }  /* headline */
+  .skill-subtitle    { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .skill-row-1       { translate: 0px 0px; scale: 1; }  /* row 1 */
+  .skill-row-2       { translate: 0px 0px; scale: 1; }  /* row 2 */
+  .skill-row-3       { translate: 0px 0px; scale: 1; }  /* row 3 */
+  .skill-row-4       { translate: 0px 0px; scale: 1; }  /* row 4 */
+  .skill-row-5       { translate: 0px 0px; scale: 1; }  /* row 5 */
+
+  /* ----- Publications page ----- */
+  .pub-title         { translate: 0px 0px; scale: 1; }  /* headline */
+  .pub-subtitle      { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .pub-heading       { translate: 0px 0px; scale: 1; }  /* "Papers" heading */
+  .pub-box           { translate: 0px 0px; scale: 1; }  /* "No publications yet" box */
+
+  /* ----- CV page ----- */
+  .cv-title          { translate: 0px 0px; scale: 1; }  /* headline */
+  .cv-subtitle       { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .cv-heading        { translate: 0px 0px; scale: 1; }  /* "Document" heading */
+  .cv-download       { translate: 0px 0px; scale: 1; }  /* Download button */
+  .cv-open           { translate: 0px 0px; scale: 1; }  /* Open button */
+
+  /* ----- Projects page ----- */
+  .proj-title        { translate: 0px 0px; scale: 1; }  /* headline */
+  .proj-subtitle     { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .proj-item-1       { translate: 0px 0px; scale: 1; }  /* project 1 */
+  .proj-item-2       { translate: 0px 0px; scale: 1; }  /* project 2 */
+  .proj-item-3       { translate: 0px 0px; scale: 1; }  /* project 3 */
+
+  /* ----- Beyond Physics page ----- */
+  .beyond-title      { translate: 0px 0px; scale: 1; }  /* headline */
+  .beyond-subtitle   { translate: 0px 0px; scale: 1; }  /* line under the headline */
+  .beyond-item-1     { translate: 0px 0px; scale: 1; }  /* interest 1 */
+  .beyond-item-2     { translate: 0px 0px; scale: 1; }  /* interest 2 */
+  .beyond-item-3     { translate: 0px 0px; scale: 1; }  /* interest 3 */
+  .beyond-item-4     { translate: 0px 0px; scale: 1; }  /* interest 4 */
+
+  /* ----- Footer (all pages) ----- */
+  .footer-name       { translate: 0px 0px; scale: 1; }  /* name */
+  .footer-text       { translate: 0px 0px; scale: 1; }  /* middle text */
+  .footer-year       { translate: 0px 0px; scale: 1; }  /* year */
+}
+/* Photo exactly as the image file */
+.identity .portrait {
+  width: auto;
+  height: 170px;          /* change this to resize */
+  max-width: 60%;
+  object-fit: contain;
+  border: none;           /* no border */
+  border-radius: 0;       /* no extra rounding */
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .identity .portrait { height: 96px; }   /* phone size */
+}
+
+/* ===== Background panel on every page ===== */
+.page { position: relative; }
+
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;                 /* stays behind the text */
+  pointer-events: none;        /* links still clickable */
+
+  left: 4%;                    /* position: from the left */
+  top: 2%;                     /* position: from the top */
+  width: 92.5%;                  /* size */
+  height: 25.3%;
+
+  background: rgb(255 255 255 / 0.5);   /* last number = opacity */
+  border-radius: 45px 45px 0 0;                  /* corner radius */
+}
+
+@media (max-width: 760px) {
+  .page::before { left: 2%; top: 1%; width: 96%; height: 98%; border-radius: 12px; }
+}
+
+.home-extra {
+  font-size: 1.125rem;       /* text size */
+  color: #010c13;           /* text colour */
+  translate: 1085px 142px;       /* move: right, down */
+  scale: 1;                 /* resize */
+  transform-origin: top left;
+}
+
+/* Footer stays at the bottom of the screen */
+.site-footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+  background: var(--paper);
+}
+main { padding-bottom: 26px; }   /* room for the footer */
+
+@media (min-width: 761px) {
+  .identity .portrait { height: 140px; }   /* smaller photo */
+  .hero { gap: 12px 60px; padding-top: 8px; }
+}
+
+/* Keep Home exactly one screen */
+@media (min-width: 761px) {
+  #home .hero { zoom: 0.9; }        /* shrinks all Home content together */
+  html:has(#home:not([hidden])),
+  html:has(#home:not([hidden])) body {
+    height: 100dvh;
+    overflow: hidden;               /* no scrolling on Home */
+  }
+}
+
+/* Degree lines on Home */
+.identity .home-degree {
+  font-size: 1.1rem;        /* MSc Physics line */
+  color: #85898b;
+}
+
+.identity .home-degree .place {
+  font-size: 1.7rem;        /* IIT Mandi line */
+  color: #914c0b;
+}
+
+/* Large sentence on one line */
+@media (min-width: 761px) {
+  .hero-text .lede {
+    white-space: nowrap;        /* never break the line */
+    max-width: none;
+    width: max-content;
+    font-size: min(52.2vw, 32.3px); /* lower these if it touches the atom */
+  }
+}
+
+/* Intro paragraph: own fixed space */
+@media (min-width: 761px) {
+  .hero-text .home-intro {
+    max-width: none;
+    width: 110%;          /* WIDTH of the paragraph */
+    height: 80px;         /* reserved space: leave this alone */
+    overflow: visible;
+    font-size: 14.8px;    /* text size */
+    line-height: 1.5;     /* gap between lines */
+    text-align: justify;
+    hyphens: auto;       /* splits long words to avoid wide gaps */
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-text .home-intro { height: 7em; }   /* about 5 lines on phones */
+}
+
+.hero-text .home-intro { text-align: justify; hyphens: auto; }
+
+.para-gap {
+  display: block;
+  height: 7px;      /* gap between the two paragraphs */
+}
+
+/* Thin line under the name on Home */
+.hero-text .home-name { position: relative; }
+
+.hero-text .home-name::after {
+  content: "";
+  position: absolute;
+  left: -85px;                      /* move right or left */
+  top: calc(100% + 23px);        /* move down or up */
+  width: 85%;                  /* length */
+  height: 1px;                  /* thickness */
+  background: var(--navy);      /* same colour as other pages */
+}
+
+/* Intro text colours */
+.hero-text .home-intro { color: var(--lede); }           /* whole paragraph */
+.hero-text .home-intro .intro-title { color: #068664; }  /* "About Me" heading */
+.hero-text .home-intro strong { color: var(--accent); }    /* bold text */
