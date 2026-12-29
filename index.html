@@ -1,742 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ravi Kant Jha | Computational Physics</title>
+  <meta name="description" content="Ravi Kant Jha, MSc Physics (Computational Physics) student working on first-principles studies of 2D van der Waals heterostructures and spintronics.">
+  <meta property="og:title" content="Ravi Kant Jha | Computational Physics">
+  <meta property="og:description" content="First-principles studies of 2D materials, heterostructures and spintronics.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#a3d9f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11.3 6.5v13L16 29 4.7 22.5v-13z' fill='none' stroke='%2300000d' stroke-width='3'/%3E%3C/svg%3E">
 
-    <meta name="description"
-          content="Ravi Kant Jha — MSc Physics, Computational Physics, Computational Materials and Quantum Spintronics">
-
-    <title>Ravi Kant Jha — Computational Physics</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
-          rel="stylesheet">
-
-    <!-- Website stylesheet -->
-    <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="script.js?v=7" defer></script>
 </head>
-
 <body>
+  <canvas id="scienceCanvas" aria-hidden="true"></canvas>
 
-    <!-- Animated scientific background -->
-    <canvas id="scienceCanvas"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="top-name brand">Ravi Kant Jha</a>
 
+      <button class="top-menu-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        Menu
+      </button>
 
-    <!-- Navigation -->
-    <header class="navbar">
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a class="menu-home" href="#home">Home</a>
+        <a class="menu-education" href="#education">Education</a>
+        <a class="menu-research" href="#research">Research Interests</a>
+        <a class="menu-skills" href="#skills">Skills</a>
+        <a class="menu-publications" href="#publications">Publications</a>
+        <a class="menu-projects" href="#projects">Projects</a>
+        <a class="menu-beyond" href="#beyond-physics">Beyond Physics</a>
+      </nav>
+    </div>
+  </header>
 
-        <a href="#home" class="logo">
-            Home<span>.</span>
-        </a>
+  <main id="main" tabindex="-1">
 
-        <nav class="nav-links">
+    <!-- ================= HOME ================= -->
+    <section id="home" class="page wrap" data-page aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="identity">
+            <img class="home-photo portrait" src="./ravi.jpg" alt="Portrait of Ravi Kant Jha" width="96" height="96">
+            <p class="home-degree">M.Sc. Physics Dissertation (2026-2027)<br><span class="place">IIT (Indian Institute of Technology), Mandi</span></p>
+          </div>
 
-            <a href="#about">About</a>
+          <h1 class="home-name" id="home-title" tabindex="-1">Ravi Kant Jha</h1>
 
-            <a href="#skills">Skills</a>
-
-            <a href="#projects">Projects</a>
-
-            <a href="#research-interests">
-                Research Interests
-            </a>
-
-            <a href="#beyond-physics">
-                Beyond Physics
-            </a>
-
-            <a href="#contacts">Contacts</a>
-
-        </nav>
-
-        <a href="cv.pdf" class="nav-cv">
-            CV ↗
-        </a>
-
-        <!-- Mobile menu button -->
-        <button
-            class="mobile-menu-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            type="button"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-    </header>
-
-
-
-    <!-- HERO -->
-    <main>
-
-        <section id="home" class="hero">
-
-            <div class="hero-content">
-
-                <h1>Ravi Kant Jha</h1>
-
-                    <div class="hero-subtext">
-                        <a class="hero-description">
-                            Exploring matter through computation — from<br>
-                            <span>Electronic Structure</span> to <span>Quantum Spin Transport</span>
-                        </a>
-                    </div>
-
-                <div class="hero-tags">
-                    <span>DFT</span>
-                    <span>Computational Condensed Matter Physics</span>
-                </div>
-
-                <div class="hero-actions">
-                    <a href="#research-interests" class="button button-primary">
-                        Scroll to Explore Profile
-                        <span>↓</span>
-                    </a>
-                </div>
-                <!-- Home Page Banner -->
-                <div class="home-banner">
-                    <img src="./banner.jpg" alt="Research banner">
-                </div>
-
-            </div>
-
-            <!-- Inside <section class="hero"> -->
-            <div class="hero-visual">
-                <!-- Atomic animation overlay -->
-                <div class="atom-animation" aria-hidden="true">
-                    <div class="atom-nucleus"></div>
-                    <div class="atom-orbit orbit-1"><span class="electron"></span></div>
-                    <div class="atom-orbit orbit-2"><span class="electron"></span></div>
-                    <div class="atom-orbit orbit-3"><span class="electron"></span></div>
-                </div>
-            </div>
-
-
-            <!-- Profile Photo -->
-            <div class="hero-photo">
-                <img src="./ravi.jpg" alt="Ravi Kant Jha">
-            </div>
-
-        <!-- Animated Atom -->
-        <div class="atom-animation" aria-hidden="true">
-
-            <div class="atom-nucleus"></div>
-
-            <div class="atom-orbit orbit-1">
-                <span class="electron"></span>
-            </div>
-
-            <div class="atom-orbit orbit-2">
-                <span class="electron"></span>
-            </div>
-
-            <div class="atom-orbit orbit-3">
-                <span class="electron"></span>
-            </div>
-
+          <p class="home-tagline lede">Exploring materials through theory and computation, <span>first principles</span> to <span>advanced technology</span>.</p>
+          <p class="home-intro hero-interests"><span class="intro-title">WELCOME !<span class="para-gap"></span></span>Thank you for visiting my personal website. I am currently pursuing a one-year dissertation (research project) at the School of Physical Sciences at the Indian Institute of Technology Mandi (better known as IIT Mandi) as part of my M.Sc. Physics (Computational Physics) at the Central University of Punjab, India.<span class="para-gap"></span> My current work, under the supervision of Dr. Arti Kashyap from IIT Mandi and the co-supervision of Dr. Jagdish Kumar from the Central University of Punjab, India, is based on theoretical and computational condensed matter physics. It studies the electronic, magnetic, and valleytronics, of 2D vdW heterostructures as well as spin-dependent quantum transport through their magnetic tunnel junctions, using first-principles DFT (Density Functional Theory) calculations. You can see my research interests in detail through the button given below. I am currently on the path to building a research career in physics.<span class="para-gap"></span> Beyond physics, I also stay close to a few more topics that sometimes hurt my CGPA, such as geopolitics, philosophy, history, graphic designing, and, obviously, artificial intelligence as a computational student.</p>
+          <p class="home-extra hero-interests">ravij2318@gmail.com</p>
         </div>
 
-
-        <div class="hero-coordinate">
-            <div class="hero-coordinate"></div>
-                <span>Indian Institute of Technology (Mandi)</span>
-            </div>
-
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about" class="section about-section visible">
-
-            <div class="section-label">
-                <span>01</span>
-                About
-            </div>
-
-            <div class="about-content">
-
-                <div class="section-heading">
-                    <p class="small-heading">WHERE COMPUTATION MEETS CURIOSITY</p>
-
-                    <h2>
-                        Understanding nature,
-                        <em>From first principles to new discoveries.</em>
-                    </h2>
-                </div>
-
-                <div class="about-text">
-
-                    <p class="large-text">
-                        Currently pursuing final year dissertation at the
-                        "Indian Institute of Technology, Mandi" as part of my
-                        M.Sc. in Physics (Computational Physics) 2025-2027,
-                        at the "Central University of Punjab".
-                    </p>
-
-                    <p>
-                        My interests lie at the intersection of condensed matter
-                        physics, computational materials science and quantum
-                        phenomena. I use first-principles computational methods
-                        to investigate how the microscopic structure of matter
-                        determines its electronic and magnetic behaviour.
-                    </p>
-
-                    <p>
-                        My current research direction involves
-                        density functional theory, magnetic tunnel junctions
-                        and quantum spintronics.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- SKILLS-->
-        <section id="skills" class="section skills-section visible">
-
-            <div class="section-label">
-                <span>02</span>
-                Skills
-            </div>
-
-            <div class="section-heading centered">
-
-                <p class="small-heading">
-                    Where Physics meets Computation
-                </p>
-
-                <h2>
-                    Tools
-                    <em>I Use.</em>
-                </h2>
-
-            </div>
-
-
-            <div class="research-grid">
-
-                <article class="research-item">
-
-                    <div class="research-number">01</div>
-
-                    <h3>
-                        DFT Tools
-                    </h3>
-
-
-                    <div class="skill-list">
-                        <span>1. Quantum ESPRESSO</span>
-                        <span>2. VASP</span>
-                        <span>3. SIESTA</span>
-                        <span>4. </span>
-                        <span>5. ELK</span>
-                    </div>
-
-                    <span class="research-symbol">ψ</span>
-
-                </article>
-
-
-                <article class="research-item">
-
-                    <div class="research-number">02</div>
-
-                    <h3>
-                        Softwares
-                    </h3>
-
-                    <div class="skill-list">
-                        <span>1. VESTA</span>
-                        <span>2. Materials Studio</span>
-                        <span>3. AiiDA</span>
-                        <span>4. Xmgrace</span>
-                    </div>
-
-
-                    <span class="research-symbol">◈</span>
-
-                </article>
-
-
-                <article class="research-item">
-
-                    <div class="research-number">03</div>
-
-                    <h3>
-                        Programming
-                    </h3>
-
-                    <div class="skill-list">
-                        (Basic)
-                        <span>1. Python</span>
-                        <span>2. Fortran</span>
-                    </div>
-
-
-                    <span class="research-symbol">↑↓</span>
-
-                </article>
-
-
-                <article class="research-item">
-
-                    <div class="research-number">04</div>
-
-                    <h3>
-                        Environment
-                    </h3>
-
-                    <div class="skill-list">
-                        <span>1. HPC Clusters</span>
-                        <span>2. Linux</span>
-                        <span>3. Slurm</span>
-                    </div>
-
-
-                    <span class="research-symbol">⇄</span>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- RESEARCH INTERESTS -->
-        <section id="research-interests" class="section research-section visible">
-
-            <div class="section-label">
-                <span>04</span>
-                Research Interests
-            </div>
-
-            <div class="section-heading centered">
-
-                <p class="small-heading">
-                    AREAS OF EXPLORATION
-                </p>
-
-                <h2>
-                    Where physics meets
-                    <em>computation.</em>
-                </h2>
-
-            </div>
-
-
-            <div class="research-grid">
-
-                <article class="research-item">
-
-                    <div class="research-number">01</div>
-
-                    <h3>
-                        Density Functional
-                        Theory
-                    </h3>
-
-                    <p>
-                        First-principles electronic-structure calculations
-                        for understanding the microscopic behaviour of
-                        materials.
-                    </p>
-
-                    <span class="research-symbol">ψ</span>
-
-                </article>
-
-
-                <article class="research-item">
-
-                    <div class="research-number">02</div>
-
-                    <h3>
-                        Computational
-                        Materials
-                    </h3>
-
-                    <p>
-                        Studying structural, electronic and magnetic
-                        properties of materials through atomistic simulations.
-                    </p>
-
-                    <span class="research-symbol">◈</span>
-
-                </article>
-
-
-                <article class="research-item">
-
-                    <div class="research-number">03</div>
-
-                    <h3>
-                        Quantum
-                        Spintronics
-                    </h3>
-
-                    <p>
-                        Exploring spin-dependent phenomena and quantum
-                        transport in nanoscale magnetic systems.
-                    </p>
-
-                    <span class="research-symbol">↑↓</span>
-
-                </article>
-
-
-                <article class="research-item">
-
-                    <div class="research-number">04</div>
-
-                    <h3>
-                        Magnetic Tunnel
-                        Junctions
-                    </h3>
-
-                    <p>
-                        Computational investigation of MTJ-type
-                        structures and their relevance to spin-dependent
-                        transport.
-                    </p>
-
-                    <span class="research-symbol">⇄</span>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section projects-section visible">
-
-            <div class="section-label">
-                <span>03</span>
-                Projects
-            </div>
-
-            <div class="section-heading">
-
-                <p class="small-heading">
-                    From Atoms to Algorithms
-                </p>
-
-                <h2>
-
-                    My work
-                    <em>so far</em>
-                </h2>
-
-            </div>
-
-
-            <div class="project-list">
-
-                <article class="project">
-
-                    <div class="project-meta">
-                        <span>01</span>
-                        <span>DFT · QUANTUM ESPRESSO</span>
-                    </div>
-
-                    <div class="project-main">
-
-                        <h3>
-                            Silicon Carbide
-                            <span>SiC</span>
-                        </h3>
-
-                        <p>
-                            Computational study of the structural and
-                            electronic properties of silicon carbide using
-                            first-principles calculations.
-                        </p>
-
-                    </div>
-
-                    <div class="project-arrow">
-                        ↗
-                    </div>
-
-                </article>
-
-
-                <article class="project">
-
-                    <div class="project-meta">
-                        <span>02</span>
-                        <span>DFT · SPINTRONICS</span>
-                    </div>
-
-                    <div class="project-main">
-
-                        <h3>
-                            Fe / MgO / Fe
-                            <span>MTJ</span>
-                        </h3>
-
-                        <p>
-                            Computational investigation of magnetic tunnel
-                            junction structures in the context of quantum
-                            spintronics.
-                        </p>
-
-                    </div>
-
-                    <div class="project-arrow">
-                        ↗
-                    </div>
-
-                </article>
-
-
-                <article class="project">
-
-                    <div class="project-meta">
-                        <span>03</span>
-                        <span>HPC · LINUX</span>
-                    </div>
-
-                    <div class="project-main">
-
-                        <h3>
-                            Computational
-                            Physics Workflow
-                        </h3>
-
-                        <p>
-                            Exploring electronic-structure calculations,
-                            SCF workflows, structural optimization and
-                            high-performance computational environments.
-                        </p>
-
-                    </div>
-
-                    <div class="project-arrow">
-                        ↗
-                    </div>
-
-                </article>
-
-                <article class="project">
-
-                    <div class="project-meta">
-                        <span>04</span>
-                        <span>DFT · QUANTUM ESPRESSO</span>
-                    </div>
-
-                    <div class="project-main">
-
-                        <h3>
-                            Silicon Carbide
-                            <span>SiC</span>
-                        </h3>
-
-                        <p>
-                            Computational study of the structural and
-                            electronic properties of silicon carbide using
-                            first-principles calculations.
-                        </p>
-
-                    </div>
-
-                    <div class="project-arrow">
-                        ↗
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- BEYOND PHYSICS -->
-        <section id="beyond-physics" class="section beyond-section visible">
-
-            <div class="section-label">
-                <span>05</span>
-                Beyond Physics
-            </div>
-
-            <div class="section-heading centered">
-
-                <p class="small-heading">
-                    BEYOND THE EQUATIONS
-                </p>
-
-                <h2>
-                    Curiosity
-                    <em>Beyond Physics.</em>
-                </h2>
-
-            </div>
-
-
-            <div class="beyond-grid">
-
-                <article class="beyond-item">
-
-                    <div class="beyond-number">01</div>
-
-                    <h3>
-                        Science Communication
-                    </h3>
-
-                    <p>
-                        Translating the language of science into stories that 
-                        inspire curiosity, illuminate complexity, and make 
-                        knowledge accessible beyond academic boundaries.
-                    </p>
-
-                    <span class="beyond-symbol">∵</span>
-
-                </article>
-
-
-                <article class="beyond-item">
-
-                    <div class="beyond-number">02</div>
-
-                    <h3>
-                        Design &amp; Visual
-                    </h3>
-
-                    <p>
-                        Shaping ideas through visual language, thoughtful composition, 
-                        digital design, and aesthetics that transform concepts 
-                        into experiences worth exploring.
-                    </p>
-
-                    <span class="beyond-symbol">∿</span>
-
-                </article>
-
-
-                <article class="beyond-item">
-
-                    <div class="beyond-number">03</div>
-
-                    <h3>
-                        Geopolitics & Tenets
-                    </h3>
-
-                    <p>
-                        Exploring power, borders, civilizations, and 
-                        competing ideas that shape nations, societies, 
-                        conflicts, and the ever-changing architecture of our world.
-                    </p>
-
-                    <span class="beyond-symbol">◌</span>
-
-                </article>
-
-
-                <article class="beyond-item">
-
-                    <div class="beyond-number">04</div>
-
-                    <h3>
-                        Literature & Philosophy
-                    </h3>
-
-                    <p>
-                        Wandering through literature and philosophy to 
-                        question existence, meaning, truth, consciousness, 
-                        and the timeless mysteries of human thought.
-                    </p>
-
-                    <span class="beyond-symbol">∞</span>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- CONTACTS -->
-        <section id="contacts" class="section contacts-section visible">
-
-            <div class="contact-inner">
-
-                <p class="small-heading">
-                    06 · CONTACT
-                </p>
-
-                <h2>
-                    Let's talk about the
-                    <em>Nature</em>
-                </h2>
-
-                <a
-                <span>For research discussions, academic opportunities, Collaboration</span>
-                <span>or simply a thoughtful conversation.</span>
-                </a>
-
-                <div class="contact-links">
-
-                    <p>
-                        Email: ravij2318@gmail.com
-                    </p>
-
-                    <a href="#" aria-label="https://www.linkedin.com/in/ravi-kant-jha-3aa59222b/">
-                        LinkedIn ↗
-                    </a>
-
-                    <a href="#" aria-label="https://orcid.org/my-orcid?orcid=0009-0006-7530-1352">
-                        ORCID ↗
-                    </a>
-                    
-                    <a href="#" aria-label="https://substack.com/@ravij2318">
-                        Substack ↗
-                    </a>
-
-                    <a href="#" aria-label="https://www.youtube.com/@ravij2318">
-                        YouTube ↗
-                    </a>
-
-                </div>
-
-                <div class="contact-photo">
-                    <img src="./call.jpg" alt="Contact Ravi Kant Jha">
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-
+        <div class="home-atom atom" aria-hidden="true">
+          <div class="atom-nucleus"></div>
+          <div class="atom-orbit orbit-1"><span class="electron"></span></div>
+          <div class="atom-orbit orbit-2"><span class="electron"></span></div>
+          <div class="atom-orbit orbit-3"><span class="electron"></span></div>
+        </div>
+
+        <div class="actions">
+          <a class="card-research button button-solid" href="#research">Research interests</a>
+          <a class="card-cv button" href="#cv">CV</a>
+          <a class="card-beyond button button-solid" href="#beyond-physics">Interests beyond physics</a>
+        </div>
+
+        <!-- Icons: Font Awesome Free (fontawesome.com), CC BY 4.0 -->
+        <ul class="social" aria-label="Contact and profiles">
+          <li><a class="icon-email" href="mailto:ravij2318@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a></li>
+          <li><a class="icon-linkedin" href="https://www.linkedin.com/in/ravi-kant-jha-3aa59222b/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a></li>
+          <li><a class="icon-orcid" href="https://orcid.org/0009-0006-7530-1352" aria-label="ORCID" title="ORCID" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M294.7 188.2l-45.9 0 0 153.8 47.5 0c67.6 0 83.1-51.3 83.1-76.9 0-41.6-26.5-76.9-84.7-76.9zM256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM175.2 368.8l-29.8 0 0-207.5 29.8 0 0 207.5zM160.3 98.5a19.6 19.6 0 1 1 0 39.2 19.6 19.6 0 1 1 0-39.2zM300 369l-81 0 0-207.7 80.6 0c76.7 0 110.4 54.8 110.4 103.9 0 53.3-41.7 103.9-110 103.9z"/></svg></a></li>
+          <!-- Replace https://scholar.google.com/ with your Google Scholar profile link -->
+          <li><a class="icon-scholar" href="https://scholar.google.com/" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M390.9 298.5s0 .1 .1 .1c9.2 19.4 14.4 41.1 14.4 64-.1 82.5-66.9 149.4-149.4 149.4S106.7 445.1 106.7 362.7c0-22.9 5.2-44.6 14.4-64 1.7-3.6 3.6-7.2 5.6-10.7 4.4-7.6 9.4-14.7 15-21.3 27.4-32.6 68.5-53.3 114.4-53.3 33.6 0 64.6 11.1 89.6 29.9 9.1 6.9 17.4 14.7 24.8 23.5 5.6 6.6 10.6 13.8 15 21.3 2 3.4 3.8 7 5.5 10.5l-.1-.1zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4l-94.7-77 256-202.7 256 202.7-94.7 77.1 0-.1z"/></svg></a></li>
+          <li><a class="icon-youtube" href="https://www.youtube.com/@ravij2318" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" class="page wrap" data-page aria-labelledby="education-title">
+      <header class="page-head">
+        <h1 class="edu-title" id="education-title" tabindex="-1">Education</h1>
+        <p class="edu-subtitle">Where computation meets curiosity.</p>
+      </header>
+
+      <div class="split solo">
+        <h2 class="sr-only">Education</h2>
+        <dl class="timeline">
+          <div class="edu-row-1">
+            <dt>2025 to 2027</dt>
+            <dd><strong>MSc Physics (Computational Physics)</strong><br>Central University of Punjab, Bathinda</dd>
+          </div>
+          <div class="edu-row-2">
+            <dt>Final year</dt>
+            <dd><strong>Dissertation research</strong><br>Indian Institute of Technology Mandi</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH INTERESTS ================= -->
+    <section id="research" class="page wrap" data-page aria-labelledby="research-title">
+      <header class="page-head">
+        <h1 class="res-title" id="research-title" tabindex="-1">Research interests</h1>
+        <p class="res-subtitle">Areas of exploration where physics meets computation.</p>
+      </header>
+
+      <div class="split solo">
+        <h2 class="sr-only">Research interests</h2>
+        <div class="entries two-up">
+          <article class="res-item-1">
+            <h3>Density functional theory</h3>
+            <p>First-principles electronic-structure calculations for understanding the microscopic behaviour of materials.</p>
+          </article>
+          <article class="res-item-2">
+            <h3>2D materials and heterostructures</h3>
+            <p>Electronic and magnetic properties of low-dimensional and van der Waals layered systems.</p>
+          </article>
+          <article class="res-item-3">
+            <h3>Spintronics and quantum transport</h3>
+            <p>Spin-dependent phenomena and transport in nanoscale magnetic systems, including the non-equilibrium Green's function (NEGF) formalism.</p>
+          </article>
+          <article class="res-item-4">
+            <h3>Magnetic tunnel junctions</h3>
+            <p>Computational investigation of MTJ-type structures and their relevance to spin-dependent transport.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="page wrap" data-page aria-labelledby="skills-title">
+      <header class="page-head">
+        <h1 class="skill-title" id="skills-title" tabindex="-1">Skills</h1>
+        <p class="skill-subtitle">Methods and tools I use.</p>
+      </header>
+
+      <div class="split solo">
+        <h2 class="sr-only">Methods and tools</h2>
+        <dl class="tools">
+          <div class="skill-row-1"><dt>Methods</dt><dd>Density functional theory; NEGF formalism (theoretical study)</dd></div>
+          <div class="skill-row-2"><dt>DFT codes</dt><dd>Quantum ESPRESSO, VASP, SIESTA, ELK</dd></div>
+          <div class="skill-row-3"><dt>Software</dt><dd>VESTA, Materials Studio, AiiDA, Xmgrace</dd></div>
+          <div class="skill-row-4"><dt>Programming (basic)</dt><dd>Python, Fortran</dd></div>
+          <div class="skill-row-5"><dt>Environment</dt><dd>HPC clusters, Linux, Slurm</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section id="publications" class="page wrap" data-page aria-labelledby="publications-title">
+      <header class="page-head">
+        <h1 class="pub-title" id="publications-title" tabindex="-1">Publications</h1>
+        <p class="pub-subtitle">Peer-reviewed papers and preprints.</p>
+      </header>
+
+      <div class="split">
+        <h2 class="pub-heading">Research Papers</h2>
         <div>
-            Ravi Kant Jha
+          <!-- When you have a paper: delete the "empty-state" paragraph,
+               copy the block below outside this comment, and fill it in.
+
+          <article class="publication">
+            <h3>Paper title</h3>
+            <p>R. K. Jha, Co-author Name</p>
+            <p class="meta"><em>Journal name</em>, 2027</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Abstract text.</p>
+            </details>
+            <p class="publication-links">
+              <a class="text-link" href="https://doi.org/YOUR-DOI">DOI: YOUR-DOI</a>
+              <a class="text-link" href="papers/file-name.pdf">PDF</a>
+            </p>
+          </article>
+          -->
+          <p class="pub-box empty-state">Upcoming ......</p>
         </div>
+      </div>
+    </section>
 
-        <div>
-            Computational Physics · Materials · Spintronics
+    <!-- ================= CV ================= -->
+    <section id="cv" class="page wrap" data-page aria-labelledby="cv-title">
+      <header class="page-head">
+        <h1 class="cv-title" id="cv-title" tabindex="-1">CV (Curriculum Vitae)</h1>
+        <p class="cv-subtitle">Education, research experience and technical skills in one document.</p>
+      </header>
+
+      <div class="split">
+        <h2 class="cv-heading">Document</h2>
+        <div class="actions">
+          <a class="cv-download button button-solid" href="cv.pdf" download="Ravi-Kant-Jha-CV.pdf">Download CV (PDF)</a>
+          <a class="cv-open button" href="cv.pdf" target="_blank" rel="noopener">Open in browser</a>
         </div>
+      </div>
+    </section>
 
-        <div>
-            © 2026
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="page wrap" data-page aria-labelledby="projects-title">
+      <header class="page-head">
+        <h1 class="proj-title" id="projects-title" tabindex="-1">Projects</h1>
+        <p class="proj-subtitle">From atoms to algorithms.</p>
+      </header>
+
+      <div class="split solo">
+        <h2 class="sr-only">Projects</h2>
+        <div class="entries">
+          <article class="proj-item-1">
+            <h3>Silicon carbide (SiC)</h3>
+            <p>Computational study of the structural and electronic properties of silicon carbide using first-principles calculations.</p>
+            <p class="meta">DFT, Quantum ESPRESSO</p>
+          </article>
+          <article class="proj-item-2">
+            <h3>Fe/MgO/Fe magnetic tunnel junction</h3>
+            <p>Computational investigation of magnetic tunnel junction structures in the context of quantum spintronics. This was the starting direction of my dissertation.</p>
+            <p class="meta">DFT, spintronics</p>
+          </article>
+          <article class="proj-item-3">
+            <h3>Computational physics workflow</h3>
+            <p>Exploring electronic-structure calculations, SCF workflows, structural optimization and high-performance computational environments.</p>
+            <p class="meta">HPC, Linux</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-    </footer>
+    <!-- ================= BEYOND PHYSICS ================= -->
+    <section id="beyond-physics" class="page wrap" data-page aria-labelledby="beyond-physics-title">
+      <header class="page-head">
+        <h1 class="beyond-title" id="beyond-physics-title" tabindex="-1">Beyond physics</h1>
+        <p class="beyond-subtitle">Curiosity beyond the equations.</p>
+      </header>
 
+      <div class="split solo">
+        <h2 class="sr-only">Beyond physics</h2>
+        <div class="entries two-up">
+          <article class="beyond-item-1">
+            <h3>Science communication</h3>
+            <p>Translating the language of science into stories that inspire curiosity, illuminate complexity, and make knowledge accessible beyond academic boundaries.</p>
+          </article>
+          <article class="beyond-item-2">
+            <h3>Design and visual work</h3>
+            <p>Shaping ideas through visual language, thoughtful composition, digital design, and aesthetics that transform concepts into experiences worth exploring.</p>
+          </article>
+          <article class="beyond-item-3">
+            <h3>Geopolitics and tenets</h3>
+            <p>Exploring power, borders, civilizations, and competing ideas that shape nations, societies, conflicts, and the ever-changing architecture of our world.</p>
+          </article>
+          <article class="beyond-item-4">
+            <h3>Literature and philosophy</h3>
+            <p>Wandering through literature and philosophy to question existence, meaning, truth, consciousness, and the timeless mysteries of human thought.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
-
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Ravi Kant Jha</p>
+      <p class="footer-text">An Aspiring Physicist</p>
+      <p class="footer-year">© <span id="year">2026</span></p>
+    </div>
+  </footer>
 </body>
 </html>
