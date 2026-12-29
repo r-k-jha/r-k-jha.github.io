@@ -287,13 +287,13 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
   /* ----- Home page ----- */
   .home-photo        { translate: 15.5px -77px; scale: 1.21; }  /* profile photo */
   .home-degree       { translate: 23px -32px; scale: 1.1; }  /* degree and IIT Mandi lines */
-  .home-name         { translate: 180px -240px; scale: 2.13; }  /* big name */
-  .home-tagline      { translate: 2px -130px; scale: 1; }  /* large sentence */
-  .home-intro        { translate: 0px -130px; scale: 1.20; }  /* small paragraph */  
-  .home-atom         { translate: 100px 125px; scale: 0.8; }  /* atom */
-  .card-research     { translate: 0px 0px; scale: 1; }  /* card: Research interests */
-  .card-cv           { translate: 0px 0px; scale: 1; }  /* card: CV */
-  .card-beyond       { translate: 0px 0px; scale: 1; }  /* card: Interests beyond physics */
+  .home-name         { translate: 180px -240px; scale: 2.10; }  /* big name */
+  .home-tagline      { translate: 2px -130px; scale: 0.95; }  /* large sentence */
+  .home-intro        { translate: 5px -106px; scale: 1.18; }  /* small paragraph */
+  .home-atom         { translate: 12px 155px; scale: 0.75; }  /* atom */
+  .card-research     { translate: 860px -475px; scale: 1; }  /* card: Research interests */
+  .card-cv           { translate: 684px -555px; scale: 1; }  /* card: CV */
+  .card-beyond       { translate: 655px -475px; scale: 1; }  /* card: Interests beyond physics */
   .icon-email        { translate: 188px 0px; scale: 1; }  /* logo: email */
   .icon-linkedin     { translate: 0px 0px; scale: 1; }  /* logo: LinkedIn */
   .icon-orcid        { translate: -5.7px 0px; scale: 1; }  /* logo: ORCID */
@@ -375,7 +375,7 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
   .home-degree       { translate: -100px 220px; scale: 0.6; }  /* degree and IIT Mandi lines */
   .home-name         { translate: 6.5px -60px; scale: 1.9; }  /* big name */
   .home-tagline      { translate: 0px 70px; scale: 1; }  /* large sentence */
-  .home-intro        { translate: 0px 80px; scale: 1.2; }  /* small paragraph */
+  .home-intro        { translate: 0px 80px; scale: 1.22; }  /* small paragraph */
   .home-atom         { translate: 75px -475px; scale: 1.3; }  /* atom */
   .card-research     { translate: 0px 0px; scale: 1; }  /* card: Research interests */
   .card-cv           { translate: 0px 0px; scale: 1; }  /* card: CV */
@@ -520,7 +520,7 @@ main { padding-bottom: 26px; }   /* room for the footer */
 }
 
 .identity .home-degree .place {
-  font-size: 1.7rem;        /* IIT Mandi line */
+  font-size: 1.85rem;        /* IIT Mandi line */
   color: #914c0b;
 }
 
@@ -538,13 +538,16 @@ main { padding-bottom: 26px; }   /* room for the footer */
 @media (min-width: 761px) {
   .hero-text .home-intro {
     max-width: none;
-    width: 110%;          /* WIDTH of the paragraph */
+    width: 95%;          /* WIDTH of the paragraph */
     height: 80px;         /* reserved space: leave this alone */
     overflow: visible;
     font-size: 14.8px;    /* text size */
     line-height: 1.5;     /* gap between lines */
-    text-align: justify;
+    text-align: justify;         /* left-aligned text */
     hyphens: auto;       /* splits long words to avoid wide gaps */
+  }
+  .hero-text .home-intro .intro-title {
+    font-size: 20.8px;
   }
 }
 
@@ -567,12 +570,31 @@ main { padding-bottom: 26px; }   /* room for the footer */
   position: absolute;
   left: -85px;                      /* move right or left */
   top: calc(100% + 23px);        /* move down or up */
-  width: 85%;                  /* length */
+  width: 86.05%;                  /* length */
   height: 1px;                  /* thickness */
-  background: var(--navy);      /* same colour as other pages */
+  background: #012d6e;      /* same colour as other pages */
 }
 
 /* Intro text colours */
-.hero-text .home-intro { color: var(--lede); }           /* whole paragraph */
-.hero-text .home-intro .intro-title { color: #068664; }  /* "About Me" heading */
+.hero-text .home-intro { color: #044837; }           /* whole paragraph */
+.hero-text .home-intro .intro-title { color: #58024e; }  /* "About Me" heading */
 .hero-text .home-intro strong { color: var(--accent); }    /* bold text */
+
+/* ===== Menu bar colours ===== */
+.site-header { background: #011d46; }                  /* bar background */
+
+.site-header .brand { color: #ffffff; }                /* your name */
+.site-header .site-nav a { color: #d9f4f8; }           /* menu links */
+.site-header .site-nav a:hover { color: #ffffff; }     /* mouse over */
+.site-header .site-nav a[aria-current="page"] {
+  color: #ffffff;                                      /* current page */
+  border-color: #ffffff;                               /* its underline */
+}
+
+/* phone and narrow windows */
+@media (max-width: 1040px) {
+  .js .site-header .site-nav { background: #011d46; }  /* dropdown */
+  .site-header .menu-toggle { color: #ffffff; border-color: #ffffff; }
+  .menu-icon::before, .menu-icon::after,
+  .menu-toggle[aria-expanded="false"] .menu-icon { background: #ffffff; }
+}
