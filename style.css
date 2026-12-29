@@ -360,8 +360,8 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
 /* ======================== PHONE ======================= */
 @media (max-width: 760px) {
   /* ----- Menu bar (all pages) ----- */
-  .top-name          { translate: 0px 0px; scale: 1; }  /* your name, top left */
-  .top-menu-button   { translate: 0px 0px; scale: 1; }  /* Menu button (narrow screens) */
+  .top-name          { translate: 10px 0px; scale: 1; }  /* your name, top left */
+  .top-menu-button   { translate: -31px 0px; scale: 1; }  /* Menu button (narrow screens) */
   .menu-home         { translate: 0px 0px; scale: 1; }  /* menu link: home */
   .menu-education    { translate: 0px 0px; scale: 1; }  /* menu link: education */
   .menu-research     { translate: 0px 0px; scale: 1; }  /* menu link: research */
@@ -371,12 +371,12 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
   .menu-beyond       { translate: 0px 0px; scale: 1; }  /* menu link: beyond */
 
   /* ----- Home page ----- */
-  .home-photo        { translate: 0px 0px; scale: 1; }  /* profile photo */
-  .home-degree       { translate: 0px 0px; scale: 1; }  /* degree and IIT Mandi lines */
-  .home-name         { translate: 0px 0px; scale: 1; }  /* big name */
-  .home-tagline      { translate: 0px 0px; scale: 1; }  /* large sentence */
-  .home-intro        { translate: 0px 0px; scale: 1.2; }  /* small paragraph */
-  .home-atom         { translate: 0px 0px; scale: 1; }  /* atom */
+  .home-photo        { translate: 34px -30px; scale: 1.5; }  /* profile photo */
+  .home-degree       { translate: -100px 220px; scale: 0.6; }  /* degree and IIT Mandi lines */
+  .home-name         { translate: 6.5px -60px; scale: 1.9; }  /* big name */
+  .home-tagline      { translate: 0px 70px; scale: 1; }  /* large sentence */
+  .home-intro        { translate: 0px 80px; scale: 1.2; }  /* small paragraph */
+  .home-atom         { translate: 75px -475px; scale: 1.3; }  /* atom */
   .card-research     { translate: 0px 0px; scale: 1; }  /* card: Research interests */
   .card-cv           { translate: 0px 0px; scale: 1; }  /* card: CV */
   .card-beyond       { translate: 0px 0px; scale: 1; }  /* card: Interests beyond physics */
