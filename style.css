@@ -300,6 +300,8 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
   .icon-scholar      { translate: -192px 0px; scale: 1; }  /* logo: Google Scholar */
   .icon-youtube      { translate: -316px 0px; scale: 1; }  /* logo: YouTube */
 
+  .identity .home-degree .place { translate: 0px 3px; scale: 1; }
+
   /* ----- Education page ----- */
   .edu-title         { translate: 10px 10px; scale: 1; }  /* headline */
   .edu-subtitle      { translate: 10px 10px; scale: 1; }  /* line under the headline */
@@ -337,8 +339,8 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
   .cv-open           { translate: 10px 10px; scale: 1; }  /* Open button */
 
   /* ----- Projects page ----- */
-  .proj-title        { translate: 10px 0px; scale: 1; }  /* headline */
-  .proj-subtitle     { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .proj-title        { translate: 10px 10px; scale: 1; }  /* headline */
+  .proj-subtitle     { translate: 10px 10px; scale: 1; }  /* line under the headline */
   .proj-item-1       { translate: 10px 20px; scale: 1; }  /* project 1 */
   .proj-item-2       { translate: 10px 20px; scale: 1; }  /* project 2 */
   .proj-item-3       { translate: 10px 20px; scale: 1; }  /* project 3 */
@@ -361,7 +363,7 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
 @media (max-width: 760px) {
   /* ----- Menu bar (all pages) ----- */
   .top-name          { translate: 10px 0px; scale: 1; }  /* your name, top left */
-  .top-menu-button   { translate: -31px 0px; scale: 1; }  /* Menu button (narrow screens) */
+  .top-menu-button   { translate: -25px 0px; scale: 1; }  /* Menu button (narrow screens) */
   .menu-home         { translate: 0px 0px; scale: 1; }  /* menu link: home */
   .menu-education    { translate: 0px 0px; scale: 1; }  /* menu link: education */
   .menu-research     { translate: 0px 0px; scale: 1; }  /* menu link: research */
@@ -371,71 +373,72 @@ h3 { font-size: clamp(1.02rem, 2.6vh, 1.25rem); }
   .menu-beyond       { translate: 0px 0px; scale: 1; }  /* menu link: beyond */
 
   /* ----- Home page ----- */
-  .home-photo        { translate: 34px -30px; scale: 1.5; }  /* profile photo */
+  .home-photo        { translate: 30px 25px; scale: 1.5; }  /* profile photo */
   .home-degree       { translate: -100px 220px; scale: 0.6; }  /* degree and IIT Mandi lines */
-  .home-name         { translate: 6.5px -60px; scale: 1.9; }  /* big name */
-  .home-tagline      { translate: 0px 70px; scale: 1; }  /* large sentence */
-  .home-intro        { translate: 0px 80px; scale: 1.22; }  /* small paragraph */
-  .home-atom         { translate: 75px -475px; scale: 1.3; }  /* atom */
-  .card-research     { translate: 0px 0px; scale: 1; }  /* card: Research interests */
-  .card-cv           { translate: 0px 0px; scale: 1; }  /* card: CV */
-  .card-beyond       { translate: 0px 0px; scale: 1; }  /* card: Interests beyond physics */
-  .icon-email        { translate: 0px 0px; scale: 1; }  /* logo: email */
-  .icon-linkedin     { translate: 0px 0px; scale: 1; }  /* logo: LinkedIn */
-  .icon-orcid        { translate: 0px 0px; scale: 1; }  /* logo: ORCID */
-  .icon-scholar      { translate: 0px 0px; scale: 1; }  /* logo: Google Scholar */
-  .icon-youtube      { translate: 0px 0px; scale: 1; }  /* logo: YouTube */
+  .home-name         { translate: 6.5px -50px; scale: 1.9; }  /* big name */
+  .home-tagline      { translate: 6px 150px; scale: 1; }  /* large sentence */
+  .home-intro        { translate: 6px 150px; scale: 1.22; }  /* small paragraph */
+  .home-atom         { translate: 80px -711px; scale: 1.29; }  /* atom */
+  .card-research     { translate: 0px -615px; scale: 1; }  /* card: Research interests */
+  .card-cv           { translate: 0px -615px; scale: 1; }  /* card: CV */
+  .card-beyond       { translate: 0px -615px; scale: 1; }  /* card: Interests beyond physics */
+  .icon-email        { translate: 0px -620px; scale: 1; }  /* logo: email */
+  .icon-linkedin     { translate: 0px -620px; scale: 1; }  /* logo: LinkedIn */
+  .icon-orcid        { translate: 0px -620px; scale: 1; }  /* logo: ORCID */
+  .icon-scholar      { translate: 0px -620px; scale: 1; }  /* logo: Google Scholar */
+  .icon-youtube      { translate: 0px -620px; scale: 1; }  /* logo: YouTube */
 
   /* ----- Education page ----- */
-  .edu-title         { translate: 0px 0px; scale: 1; }  /* headline */
-  .edu-subtitle      { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .edu-row-1         { translate: 0px 0px; scale: 1; }  /* row 1 */
-  .edu-row-2         { translate: 0px 0px; scale: 1; }  /* row 2 */
+  .edu-title         { translate: 10px -20px; scale: 1; }  /* headline */
+  .edu-subtitle      { translate: 10px -20px; scale: 1; }  /* line under the headline */
+  .edu-row-1         { translate: 10px -15px; scale: 1; }  /* row 1 */
+  .edu-row-2         { translate: 10px -15px; scale: 1; }  /* row 2 */
 
   /* ----- Research Interests page ----- */
-  .res-title         { translate: 0px 0px; scale: 1; }  /* headline */
-  .res-subtitle      { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .res-item-1        { translate: 0px 0px; scale: 1; }  /* interest 1 */
-  .res-item-2        { translate: 0px 0px; scale: 1; }  /* interest 2 */
-  .res-item-3        { translate: 0px 0px; scale: 1; }  /* interest 3 */
-  .res-item-4        { translate: 0px 0px; scale: 1; }  /* interest 4 */
+  .res-title         { translate: 10px -10px; scale: 1; }  /* headline */
+  .res-subtitle      { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .res-item-1        { translate: 10px 0px; scale: 1; }  /* interest 1 */
+  .res-item-2        { translate: 10px 0px; scale: 1; }  /* interest 2 */
+  .res-item-3        { translate: 10px 0px; scale: 1; }  /* interest 3 */
+  .res-item-4        { translate: 10px 0px; scale: 1; }  /* interest 4 */
 
   /* ----- Skills page ----- */
-  .skill-title       { translate: 0px 0px; scale: 1; }  /* headline */
-  .skill-subtitle    { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .skill-row-1       { translate: 0px 0px; scale: 1; }  /* row 1 */
-  .skill-row-2       { translate: 0px 0px; scale: 1; }  /* row 2 */
-  .skill-row-3       { translate: 0px 0px; scale: 1; }  /* row 3 */
-  .skill-row-4       { translate: 0px 0px; scale: 1; }  /* row 4 */
-  .skill-row-5       { translate: 0px 0px; scale: 1; }  /* row 5 */
+  .skill-title       { translate: 10px 0px; scale: 1; }  /* headline */
+  .skill-subtitle    { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .skill-row-1       { translate: 5px 0px; scale: 1; }  /* row 1 */
+  .skill-row-2       { translate: 5px 0px; scale: 1; }  /* row 2 */
+  .skill-row-3       { translate: 5px 0px; scale: 1; }  /* row 3 */
+  .skill-row-4       { translate: 5px 0px; scale: 1; }  /* row 4 */
+  .skill-row-5       { translate: 5px 0px; scale: 1; }  /* row 5 */
 
   /* ----- Publications page ----- */
-  .pub-title         { translate: 0px 0px; scale: 1; }  /* headline */
-  .pub-subtitle      { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .pub-heading       { translate: 0px 0px; scale: 1; }  /* "Papers" heading */
-  .pub-box           { translate: 0px 0px; scale: 1; }  /* "No publications yet" box */
+  .pub-title         { translate: 10px 0px; scale: 1; }  /* headline */
+  .pub-subtitle      { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .pub-heading       { translate: 5px 0px; scale: 1; }  /* "Papers" heading */
+  .pub-box           { translate: 5px 0px; scale: 1; }  /* "No publications yet" box */
 
   /* ----- CV page ----- */
-  .cv-title          { translate: 0px 0px; scale: 1; }  /* headline */
-  .cv-subtitle       { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .cv-heading        { translate: 0px 0px; scale: 1; }  /* "Document" heading */
-  .cv-download       { translate: 0px 0px; scale: 1; }  /* Download button */
-  .cv-open           { translate: 0px 0px; scale: 1; }  /* Open button */
+  .cv-title          { translate: 10px 0px; scale: 1; }  /* headline */
+  .cv-subtitle       { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .cv-heading        { translate: 5px 0px; scale: 1; }  /* "Document" heading */
+  .cv-download       { translate: 5px 0px; scale: 1; }  /* Download button */
+  .cv-open           { translate: 5px 0px; scale: 1; }  /* Open button */
 
   /* ----- Projects page ----- */
-  .proj-title        { translate: 0px 0px; scale: 1; }  /* headline */
-  .proj-subtitle     { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .proj-item-1       { translate: 0px 0px; scale: 1; }  /* project 1 */
-  .proj-item-2       { translate: 0px 0px; scale: 1; }  /* project 2 */
-  .proj-item-3       { translate: 0px 0px; scale: 1; }  /* project 3 */
+  .proj-title        { translate: 10px 0px; scale: 1; }  /* headline */
+  .proj-subtitle     { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .proj-item-1       { translate: 5px 0px; scale: 1; }  /* project 1 */
+  .proj-item-2       { translate: 5px 0px; scale: 1; }  /* project 2 */
+  .proj-item-3       { translate: 5px 0px; scale: 1; }  /* project 3 */
+
 
   /* ----- Beyond Physics page ----- */
-  .beyond-title      { translate: 0px 0px; scale: 1; }  /* headline */
-  .beyond-subtitle   { translate: 0px 0px; scale: 1; }  /* line under the headline */
-  .beyond-item-1     { translate: 0px 0px; scale: 1; }  /* interest 1 */
-  .beyond-item-2     { translate: 0px 0px; scale: 1; }  /* interest 2 */
-  .beyond-item-3     { translate: 0px 0px; scale: 1; }  /* interest 3 */
-  .beyond-item-4     { translate: 0px 0px; scale: 1; }  /* interest 4 */
+  .beyond-title      { translate: 10px 0px; scale: 1; }  /* headline */
+  .beyond-subtitle   { translate: 10px 0px; scale: 1; }  /* line under the headline */
+  .beyond-item-1     { translate: 5px 0px; scale: 1; }  /* interest 1 */
+  .beyond-item-2     { translate: 5px 0px; scale: 1; }  /* interest 2 */
+  .beyond-item-3     { translate: 5px 0px; scale: 1; }  /* interest 3 */
+  .beyond-item-4     { translate: 5px 0px; scale: 1; }  /* interest 4 */
 
   /* ----- Footer (all pages) ----- */
   .footer-name       { translate: 0px 0px; scale: 1; }  /* name */
@@ -597,4 +600,152 @@ main { padding-bottom: 26px; }   /* room for the footer */
   .site-header .menu-toggle { color: #ffffff; border-color: #ffffff; }
   .menu-icon::before, .menu-icon::after,
   .menu-toggle[aria-expanded="false"] .menu-icon { background: #ffffff; }
+}
+
+/* =================================================
+   PHONE ONLY (760px and narrower). Keep at the very end.
+   ================================================= */
+@media (max-width: 760px) {
+
+  /* 1. Background panel */
+  .page::before {
+    left: 2%;
+    top: 1%;
+    width: 96%;
+    height: 23.2%;
+    background: rgb(255 255 255 / 0.5);   /* last number = opacity */
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* 2. Extra sentence */
+  .home-extra {
+    font-size: 0.95rem;
+    color: #010c13;
+    translate: 0px 0px;                   /* right, down */
+    scale: 1;
+  }
+
+  /* 3. Footer fixed at the bottom */
+  .site-footer { position: fixed; left: 0; bottom: 0; width: 100%; }
+  main { padding-bottom: 34px; }
+
+  /* 4. Home scrolls; nothing sticks out sideways */
+  html:has(#home:not([hidden])),
+  html:has(#home:not([hidden])) body { height: auto; overflow-y: auto; }
+  #home .hero { zoom: 1; }
+  main { overflow-x: clip; }
+
+  /* 5. Degree line */
+  .identity .home-degree {
+    font-size: 1rem;
+    color: #85898b;
+  }
+
+  /* 6. IIT Mandi line */
+  .identity .home-degree .place {
+    font-size: 1rem;
+    color: #914c0b;
+  }
+
+  /* 8. Thin line under the name */
+  .hero-text .home-name::after {
+    left: -8.9px;                            /* right or left */
+    top: calc(100% + 15px);                /* down or up */
+    width: 56.5%;                          /* length */
+    height: 1px;                          /* thickness */
+  }
+
+  /* 9. Intro paragraph: grows with its text */
+  .hero-text .home-intro {
+    height: auto;
+    width: 85%;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    text-align: left;
+  }
+}
+
+/* Degree and IIT lines: separate controls */
+.identity .home-degree .degree-name,
+.identity .home-degree .place { display: block; transform-origin: top left; }
+
+
+/* PHONE */
+@media (max-width: 760px) {
+  .identity .home-degree .degree-name { translate: 0px 0px; scale: 1.5; max-width: 200%; }
+  .identity .home-degree .place       { translate: 0px 0px; scale: 1; }
+
+  /* Large sentence: wrap inside the screen */
+  .hero-text .home-tagline {
+    white-space: normal !important;
+    width: auto !important;
+    max-width: 100% !important;
+    font-size: 0.83rem !important;   /* phone text size */
+  }
+}
+
+/* Two separate lines, neither one breaks */
+.identity .home-degree .degree-name,
+.identity .home-degree .place {
+  display: block;
+  white-space: nowrap !important;
+  width: 0;
+  transform-origin: top left;
+}
+
+/* PHONE: photo on top so both lines fit */
+@media (max-width: 760px) {
+  .identity { flex-direction: column; align-items: flex-start; }
+  .identity .home-degree .degree-name { font-size: 6.8vw; translate: 185px -235px; scale: 1; }
+  .identity .home-degree .place       { font-size: 7.6vw; translate: 185px -235px; scale: 1; }
+}
+
+/* Hide the extra sentence on phones only */
+@media (max-width: 760px) {
+  .home-extra { display: none !important; }
+}
+
+/* Phone: movable thin line under page headings */
+@media (max-width: 760px) {
+  .page .split,
+  .page .columns { border-top: 0; }        /* remove the old line */
+
+  .page-head { position: relative; }
+
+  .page-head::after {
+    content: "";
+    position: absolute;
+    left: 0px;                  /* right (+) or left (-) */
+    top: calc(100% - 10px);      /* down (+) or up (-) */
+    width: 100%;                /* length */
+    height: 1px;                /* thickness */
+    background: var(--rule);    /* colour */
+  }
+}
+
+/* Phone: background panel heights */
+@media (max-width: 760px) {
+
+  /* all pages except Home: same height */
+  .page:not(#home)::before {
+    top: 8px;
+    width: 89%;
+    left: 5.49%;
+    height: 18.4vh;          /* change this */
+  }
+
+  /* Home only */
+  #home.page::before {
+    top: 1%;
+    height: 23.3%;           /* change this */
+  }
+}
+
+/* Phone: Research Interests line only */
+@media (max-width: 760px) {
+  #research .page-head::after {
+    left: 0px;                     /* right (+) or left (-) */
+    top: calc(100% - 8px);        /* down (+) or up (-) */
+    width: 100%;
+  }
 }
